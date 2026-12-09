@@ -4,7 +4,7 @@ const { items } = Astro.props;
 ---
 <ol class="steps">
   {items.map((it, i) => (
-    <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{it.title}</h4><p>{it.text}</p></li>
+    <li><span class="num">{String(i + 1).padStart(2, "0")}</span><h3 class="t4">{it.title}</h3><p>{it.text}</p></li>
   ))}
 </ol>
 <style>
@@ -12,6 +12,6 @@ const { items } = Astro.props;
   @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
   li { border-top: 2px solid var(--color-ink); padding-top: var(--space-6); }
-  h4 { margin: var(--space-3) 0 var(--space-2); }
+  h3 { margin: var(--space-3) 0 var(--space-2); }
   p { margin: 0; color: var(--color-muted); }
 </style>

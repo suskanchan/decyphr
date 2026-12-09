@@ -11,12 +11,12 @@ const { data } = post;
     <a href={`/insights/category/${slugify(data.category)}`}>{data.category}</a> · {readingTime(post.body)} min read · {formatDate(data.pubDate)}
     {data.sample && <span class="badge">Sample</span>}
   </p>
-  <h4><a href={`/insights/${post.id}`}>{data.title}</a></h4>
+  <h3 class="t4"><a href={`/insights/${post.id}`}>{data.title}</a></h3>
   <p>{data.description}</p>
   <a class="link-arrow" href={`/insights/${post.id}`}>Read more</a>
 </article>
 <style>
-  .article h4 a { text-decoration: none; color: inherit; } .article h4 a:hover { color: var(--color-brand); }
+  .article h3 a { text-decoration: none; color: inherit; } .article h3 a:hover { color: var(--color-brand); }
   .img { display: block; margin-bottom: var(--space-4); }
   .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted); margin-bottom: var(--space-2); }
   .meta a { color: var(--color-brand); font-weight: 600; text-decoration: none; }

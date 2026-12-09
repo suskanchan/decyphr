@@ -23,7 +23,7 @@ const others = services.filter((s) => s.slug !== service.slug);
     <div class="container">
       <SectionHeading eyebrow="Related services" title="Often combined with" />
       <div class="grid grid--2">
-        {others.map((o) => <article class="card"><h4>{o.title}</h4><p>{o.summary}</p><a class="link-arrow" href={`/services/${o.slug}`}>Explore</a></article>)}
+        {others.map((o) => <article class="card"><h3 class="t4">{o.title}</h3><p>{o.summary}</p><a class="link-arrow" href={`/services/${o.slug}`}>Explore</a></article>)}
       </div>
     </div>
   </section>

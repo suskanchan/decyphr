@@ -16,6 +16,6 @@ const { label, posts } = Astro.props;
 <BaseLayout title={`Tagged: ${label}`} description={`Articles tagged ${label}.`}>
   <PageHero eyebrow="Tag" title={`#${label}`} media={false} />
   <section class="section section--surface"><div class="container">
-    <div class="grid grid--3">{posts.map((p) => <ArticleCard post={p} />)}</div>
+    <h2 class="sr-only">Articles</h2><div class="grid grid--3">{posts.map((p) => <ArticleCard post={p} />)}</div>
   </div></section>
 </BaseLayout>

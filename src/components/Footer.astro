@@ -12,11 +12,11 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>{site.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </div>
     <div>
-      <h4>Get in touch</h4>
+      <h2>Get in touch</h2>
       <address>
         <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
         <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>{site.contact.phone}</a><br />
@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
       </address>
     </div>
     <div>
-      <h4>Stravelle Insights</h4>
+      <h2>Stravelle Insights</h2>
       <p>Occasional notes on strategy, finance and operations.</p>
       <form class="news" action="#" method="post">
         <label class="sr-only" for="footer-email">Email address</label>
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
   @media (min-width: 720px) { .grid-footer { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { .grid-footer { grid-template-columns: 1.3fr .8fr 1.4fr 1.4fr; } }
   .brand { font-size: 1.4rem; font-weight: 700; color: var(--color-on-dark); text-decoration: none; letter-spacing: -0.03em; }
-  h4 { color: var(--color-on-dark); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .12em; margin-bottom: var(--space-4); }
+  h2 { color: var(--color-on-dark); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .12em; margin-bottom: var(--space-4); }
   ul { list-style: none; margin: 0; padding: 0; }
   li { margin-bottom: var(--space-2); }
   a { text-decoration: none; } a:hover { color: #fff; text-decoration: underline; }

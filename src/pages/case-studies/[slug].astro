@@ -30,7 +30,7 @@ const others = caseStudies.filter((c) => c.slug !== study.slug);
     <div class="container">
       <SectionHeading eyebrow="More stories" title="Related case studies" />
       <div class="grid grid--2">
-        {others.map((o) => <article class="card"><span class="eyebrow">{o.tags}</span><h4>{o.client}</h4><p>{o.summary}</p><a class="link-arrow" href={`/case-studies/${o.slug}`}>Read case study</a></article>)}
+        {others.map((o) => <article class="card"><span class="eyebrow">{o.tags}</span><h3 class="t4">{o.client}</h3><p>{o.summary}</p><a class="link-arrow" href={`/case-studies/${o.slug}`}>Read case study</a></article>)}
       </div>
     </div>
   </section>

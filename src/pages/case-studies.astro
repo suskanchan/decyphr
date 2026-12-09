@@ -16,7 +16,7 @@ import { caseStudies } from "../data/caseStudies";
           <article class="card">
             <Media ratio="3 / 2" />
             <span class="eyebrow tag">{c.tags}</span>
-            <h4>{c.client}</h4><p>{c.summary}</p>
+            <h3 class="t4">{c.client}</h3><p>{c.summary}</p>
             <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
           </article>
         ))}

@@ -8,7 +8,7 @@ import { getPosts, slugify, readingTime, formatDate } from "../../utils/insights
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).map((p) => ({ p, score: (p.data.category === post.data.category ? 2 : 0) + p.data.tags.filter((t) => post.data.tags.includes(t)).length })).sort((a, b) => b.score - a.score).slice(0, 2).map((x) => x.p) } }));
 }
 const { post, more } = Astro.props;
 const { Content } = await render(post);
@@ -32,7 +32,7 @@ const { data } = post;
   </article>
   {more.length > 0 && (
     <section class="section section--surface"><div class="container">
-      <h3>Keep reading</h3>
+      <h2 class="t3">Keep reading</h2>
       <div class="grid grid--2">{more.map((p) => <ArticleCard post={p} />)}</div>
     </div></section>
   )}
@@ -52,5 +52,8 @@ const { data } = post;
   .prose :global(blockquote) { margin: var(--space-8) 0; padding-left: var(--space-6); border-left: 3px solid var(--color-accent); font-size: var(--text-lg); color: var(--color-ink); }
   .prose :global(img) { border-radius: var(--radius); margin-block: var(--space-6); }
   .prose :global(code) { background: var(--color-surface); padding: .1rem .35rem; border-radius: 6px; font-size: .95em; }
+  .prose :global(pre) { overflow-x: auto; padding: var(--space-4); border-radius: var(--radius); font-size: .95rem; }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(hr) { border: 0; border-top: 1px solid rgba(0, 0, 0, .12); margin: var(--space-8) 0; }
   .tags { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-12); } .tags a { color: var(--color-brand); text-decoration: none; font-weight: 600; }
 </style>

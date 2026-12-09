@@ -11,5 +11,5 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export const readingTime = (body = "") => Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 220));
-export const formatDate = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+export const formatDate = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 export const unique = (items: string[]) => [...new Set(items)];

@@ -18,9 +18,9 @@ const roles = [
     <div class="container split">
       <div>
         <span class="eyebrow">Life at Stravelle</span>
-        <h3>Varied, collaborative work grounded in real challenges.</h3>
+        <h2 class="t3">Varied, collaborative work grounded in real challenges.</h2>
         <p>You'll work on different problems across sectors, with colleagues who share what they know.</p>
-        <h4>What we value</h4>
+        <h3 class="t4">What we value</h3>
         <ul class="values">{values.map((v) => <li>{v}</li>)}</ul>
       </div>
       <Media ratio="3 / 2" />
@@ -32,7 +32,7 @@ const roles = [
       <div class="roles">
         {roles.map((r) => (
           <article class="card role">
-            <div><span class="meta">{r.type} · {r.location}</span><h4>{r.title}</h4><p>{r.text}</p></div>
+            <div><span class="meta">{r.type} · {r.location}</span><h3 class="t4">{r.title}</h3><p>{r.text}</p></div>
             <Button href={`mailto:careers@stravelle.example?subject=${encodeURIComponent(r.title)}`}>Apply for this role</Button>
           </article>
         ))}
@@ -46,5 +46,5 @@ const roles = [
   .values li::before { content: "•"; position: absolute; left: 0; color: var(--color-brand); }
   .roles { display: grid; gap: var(--space-6); }
   .role { display: grid; gap: var(--space-6); align-items: center; } @media (min-width: 800px) { .role { grid-template-columns: 1fr auto; } }
-  .role:hover { transform: none; box-shadow: none; } .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); } .role h4 { margin: var(--space-2) 0; } .role p { margin: 0; }
+  .role:hover { transform: none; box-shadow: none; } .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); } .role h3 { margin: var(--space-2) 0; } .role p { margin: 0; }
 </style>

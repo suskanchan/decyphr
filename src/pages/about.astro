@@ -27,12 +27,12 @@ const team = [
       <Media ratio="16 / 9" />
       <div>
         <span class="eyebrow">Our story</span>
-        <h3>Every business reaches a point where yesterday's answers stop working.</h3>
+        <h2 class="t3">Every business reaches a point where yesterday's answers stop working.</h2>
         <p>It might be a new market, growing complexity, stalled performance or a team that has lost alignment. Those moments call for fresh thinking and a steady plan.</p>
         <p>We bring strategy, finance and operations together so recommendations hold up in the real world, and so your team can carry them forward.</p>
         <div class="grid grid--2 mv">
-          <div><h4>Our mission</h4><p>Make better decisions more accessible and help turn them into lasting progress.</p></div>
-          <div><h4>Our vision</h4><p>Organisations that grow deliberately, operate confidently and create lasting value.</p></div>
+          <div><h3 class="t4">Our mission</h3><p>Make better decisions more accessible and help turn them into lasting progress.</p></div>
+          <div><h3 class="t4">Our vision</h3><p>Organisations that grow deliberately, operate confidently and create lasting value.</p></div>
         </div>
       </div>
     </div>
@@ -42,7 +42,7 @@ const team = [
     <div class="container">
       <SectionHeading eyebrow="Our principles" title="How we work with every client." intro="Five commitments that apply from the first conversation to the final review." />
       <div class="grid grid--3">
-        {principles.map((p, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{p.title}</h4><p>{p.text}</p></div>)}
+        {principles.map((p, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h3 class="t4">{p.title}</h3><p>{p.text}</p></div>)}
       </div>
     </div>
   </section>
@@ -54,7 +54,7 @@ const team = [
         {team.map((t) => (
           <article>
             <Media ratio="4 / 5" alt={`Photo placeholder for ${t.name}`} />
-            <h4 class="name">{t.name}</h4><p class="role">{t.role}</p><p>{t.bio}</p>
+            <h3 class="name t4">{t.name}</h3><p class="role">{t.role}</p><p>{t.bio}</p>
           </article>
         ))}
       </div>

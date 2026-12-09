@@ -87,7 +87,7 @@ const faqs = [
         {services.map((s, i) => (
           <article class="card">
             <span class="num">{String(i + 1).padStart(2, "0")}</span>
-            <h4>{s.title}</h4><p>{s.summary}</p>
+            <h3 class="t4">{s.title}</h3><p>{s.summary}</p>
             <a class="link-arrow" href={`/services/${s.slug}`}>Explore</a>
           </article>
         ))}
@@ -99,7 +99,7 @@ const faqs = [
     <div class="container">
       <SectionHeading eyebrow="Why Stravelle" title="Clear thinking. Practical action. Progress you can measure." />
       <div class="grid grid--2">
-        {why.map((w) => <div class="card"><h4>{w.title}</h4><p>{w.text}</p></div>)}
+        {why.map((w) => <div class="card"><h3 class="t4">{w.title}</h3><p>{w.text}</p></div>)}
       </div>
       <p class="spaced"><Button href="/contact">Book a Consultation</Button></p>
     </div>
@@ -126,7 +126,7 @@ const faqs = [
         {caseStudies.slice(0, 2).map((c) => (
           <article class="card">
             <span class="eyebrow">{c.tags}</span>
-            <h4>{c.title}</h4><p>{c.summary}</p>
+            <h3 class="t4">{c.title}</h3><p>{c.summary}</p>
             <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
           </article>
         ))}

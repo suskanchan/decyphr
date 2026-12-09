@@ -36,7 +36,7 @@ const faqs = [
       <SectionHeading eyebrow="Our expertise" title="Three disciplines, one connected approach." />
       <div class="grid grid--3">
         {services.map((s, i) => (
-          <article class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{s.title}</h4><p>{s.summary}</p><a class="link-arrow" href={`/services/${s.slug}`}>Explore {s.title}</a></article>
+          <article class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h3 class="t4">{s.title}</h3><p>{s.summary}</p><a class="link-arrow" href={`/services/${s.slug}`}>Explore {s.title}</a></article>
         ))}
       </div>
     </div>
@@ -76,7 +76,7 @@ const faqs = [
   <section class="section">
     <div class="container">
       <SectionHeading eyebrow="Ways to work with us" title="Choose the level of support that fits." intro="Every engagement is shaped around your priorities, timeline and team." />
-      <div class="grid grid--3">{tiers.map((t, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{t.title}</h4><p>{t.text}</p></div>)}</div>
+      <div class="grid grid--3">{tiers.map((t, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h3 class="t4">{t.title}</h3><p>{t.text}</p></div>)}</div>
     </div>
   </section>
 
