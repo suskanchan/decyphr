@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+interface Props { eyebrow?: string; title: string; text?: string; label: string; href?: string; }
+const { eyebrow, title, text, label, href = "/contact" } = Astro.props;
+---
+<section class="section section--dark cta">
+  <div class="container cta__inner">
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {text && <p class="lead">{text}</p>}
+    </div>
+    <Button href={href} variant="light">{label}</Button>
+  </div>
+</section>
+<style>
+  .cta__inner { display: grid; gap: var(--space-8); align-items: center; }
+  @media (min-width: 900px) { .cta__inner { grid-template-columns: 1fr auto; } }
+  h2 { max-width: 20ch; } .lead { color: var(--color-on-dark-muted); }
+</style>

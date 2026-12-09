@@ -1,0 +1,15 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; align?: "left" | "center"; level?: "h1" | "h2"; }
+const { eyebrow, title, intro, align = "left", level = "h2" } = Astro.props;
+const Tag = level;
+---
+<div class={`heading heading--${align}`}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <Tag>{title}</Tag>
+  {intro && <p class="lead">{intro}</p>}
+</div>
+<style>
+  .heading { margin-bottom: var(--space-12); max-width: 760px; }
+  .heading--center { margin-inline: auto; text-align: center; }
+  .heading--center .lead { margin-inline: auto; }
+</style>

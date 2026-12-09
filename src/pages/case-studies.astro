@@ -1,4 +1,28 @@
 ---
-import full from "../content/case-studies-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Media from "../components/Media.astro";
+import CTA from "../components/CTA.astro";
+import { caseStudies } from "../data/caseStudies";
 ---
-<Fragment set:html={full} />
+<BaseLayout title="Case Studies" description="Illustrative client stories showing how clear thinking and committed execution create change.">
+  <PageHero eyebrow="Our work" title="Progress is the proof. Explore what focused thinking can make possible." intro="These stories are illustrative. They show how a clear problem definition, a practical plan and committed execution create change." />
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Featured case studies" title="Selected client stories." />
+      <div class="grid grid--3">
+        {caseStudies.map((c) => (
+          <article class="card">
+            <Media ratio="3 / 2" />
+            <span class="eyebrow tag">{c.tags}</span>
+            <h4>{c.client}</h4><p>{c.summary}</p>
+            <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA eyebrow="Your story" title="Your challenge could be the next story." text="Share your goals and we'll explore where a focused approach could help." label="Discuss Your Challenge" />
+</BaseLayout>
+<style> .tag { margin-top: var(--space-4); } </style>

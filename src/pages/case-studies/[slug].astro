@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import CTA from "../../components/CTA.astro";
+import { caseStudies } from "../../data/caseStudies";
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+const { study } = Astro.props;
+const others = caseStudies.filter((c) => c.slug !== study.slug);
+---
+<BaseLayout title={study.client} description={study.summary}>
+  <PageHero eyebrow={study.tags} title={study.title} intro={study.summary} />
+  <section class="section section--surface">
+    <div class="container grid grid--2">
+      <div><span class="eyebrow">The challenge</span><p>{study.challenge}</p></div>
+      <div><span class="eyebrow">Our approach</span><p>{study.approach}</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Results" title="What changed." />
+      <ul class="results">{study.results.map((r) => <li class="card">{r}</li>)}</ul>
+      <p class="note">Illustrative case study for demonstration.</p>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="More stories" title="Related case studies" />
+      <div class="grid grid--2">
+        {others.map((o) => <article class="card"><span class="eyebrow">{o.tags}</span><h4>{o.client}</h4><p>{o.summary}</p><a class="link-arrow" href={`/case-studies/${o.slug}`}>Read case study</a></article>)}
+      </div>
+    </div>
+  </section>
+  <CTA eyebrow="Your story" title="Your challenge could be the next story." label="Discuss Your Challenge" />
+</BaseLayout>
+<style>
+  .results { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 900px) { .results { grid-template-columns: repeat(3, 1fr); } }
+  .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
+</style>

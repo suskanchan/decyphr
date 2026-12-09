@@ -1,0 +1,24 @@
+---
+import Media from "./Media.astro";
+import { slugify, readingTime, formatDate, type Post } from "../utils/insights";
+interface Props { post: Post; }
+const { post } = Astro.props;
+const { data } = post;
+---
+<article class="card article">
+  <a class="img" href={`/insights/${post.id}`} tabindex="-1" aria-hidden="true"><Media ratio="3 / 2" src={data.featuredImage} alt={data.featuredImageAlt} /></a>
+  <p class="meta">
+    <a href={`/insights/category/${slugify(data.category)}`}>{data.category}</a> · {readingTime(post.body)} min read · {formatDate(data.pubDate)}
+    {data.sample && <span class="badge">Sample</span>}
+  </p>
+  <h4><a href={`/insights/${post.id}`}>{data.title}</a></h4>
+  <p>{data.description}</p>
+  <a class="link-arrow" href={`/insights/${post.id}`}>Read more</a>
+</article>
+<style>
+  .article h4 a { text-decoration: none; color: inherit; } .article h4 a:hover { color: var(--color-brand); }
+  .img { display: block; margin-bottom: var(--space-4); }
+  .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted); margin-bottom: var(--space-2); }
+  .meta a { color: var(--color-brand); font-weight: 600; text-decoration: none; }
+  .badge { margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px; background: var(--color-accent); color: var(--color-dark); font-weight: 700; }
+</style>

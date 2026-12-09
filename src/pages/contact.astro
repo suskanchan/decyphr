@@ -1,4 +1,51 @@
 ---
-import full from "../content/contact-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Media from "../components/Media.astro";
+import { site } from "../data/site";
+const services = ["Strategic Planning", "Financial Consulting", "Operations Management", "General Advisory"];
+const sizes = ["1–10 employees", "11–50 employees", "51–200 employees", "201–500 employees", "500+ employees"];
 ---
-<Fragment set:html={full} />
+<BaseLayout title="Contact" description="Tell us where you want to go. Contact Stravelle to discuss strategy, financial consulting or operations support.">
+  <PageHero eyebrow="Let's talk" title="Tell us where you want to go. We'll help you find a way forward." intro="If you are facing a complex decision, planning growth or improving operations, share your priorities and we'll respond with a practical next step." media={false} />
+  <section class="section section--surface">
+    <div class="container layout">
+      <div>
+        <h4>Contact details</h4>
+        <address>
+          <p><strong>Email</strong><br /><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+          <p><strong>Phone</strong><br /><a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>{site.contact.phone}</a></p>
+          <p><strong>Office</strong><br />{site.contact.address}</p>
+          <p><strong>Hours</strong><br />{site.contact.hours}</p>
+        </address>
+        <Media ratio="4 / 5" alt="Office image placeholder" />
+      </div>
+      <!-- TODO: point this form at a real endpoint (e.g. Formspree, Web3Forms or a Cloudflare Pages Function). -->
+      <form class="card form" action="#" method="post">
+        <label>Full name<input name="name" type="text" autocomplete="name" required /></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
+        <label>Company name<input name="company" type="text" autocomplete="organization" /></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" /></label>
+        <label>Service of interest
+          <select name="service"><option value="">Select a service</option>{services.map((s) => <option>{s}</option>)}</select>
+        </label>
+        <label>Company size
+          <select name="size"><option value="">Select company size</option>{sizes.map((s) => <option>{s}</option>)}</select>
+        </label>
+        <label class="full">What would you like help with?<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .layout { display: grid; gap: var(--space-12); } @media (min-width: 960px) { .layout { grid-template-columns: .8fr 1.2fr; gap: var(--space-16); } }
+  address { font-style: normal; } address a { color: var(--color-brand); }
+  .form { display: grid; gap: var(--space-4); } .form:hover { transform: none; box-shadow: none; }
+  @media (min-width: 720px) { .form { grid-template-columns: 1fr 1fr; } .full, .submit { grid-column: 1 / -1; } }
+  label { display: grid; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
+  input, select, textarea { font: inherit; font-weight: 400; padding: .8rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: #fff; color: var(--color-ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-brand); border-color: transparent; }
+  .submit { justify-self: start; padding: .9rem 1.8rem; border: 0; border-radius: 999px; background: var(--color-brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .submit:hover { background: var(--color-brand-dark); }
+</style>

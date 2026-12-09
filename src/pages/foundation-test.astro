@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Button from "../components/Button.astro";
+---
+<BaseLayout title="Foundation test">
+  <section class="section">
+    <div class="container">
+      <SectionHeading level="h1" eyebrow="Foundation test" title="Header, footer, tokens and buttons work." intro="Temporary page to check the shared layout. It will be deleted." />
+      <Button href="/contact">Book a Consultation</Button> <Button href="/services" variant="secondary">Explore Our Services</Button>
+    </div>
+  </section>
+  <section class="section section--surface"><div class="container grid grid--3">
+    <div class="card"><span class="num">01</span><h4>Card one</h4><p>Body text sample.</p><a class="link-arrow" href="/services">Explore</a></div>
+    <div class="card"><span class="num">02</span><h4>Card two</h4><p>Body text sample.</p><a class="link-arrow" href="/services">Explore</a></div>
+    <div class="card"><span class="num">03</span><h4>Card three</h4><p>Body text sample.</p><a class="link-arrow" href="/services">Explore</a></div>
+  </div></section>
+</BaseLayout>

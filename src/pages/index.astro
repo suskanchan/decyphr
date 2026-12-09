@@ -1,4 +1,181 @@
 ---
-import full from "../content/original-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Button from "../components/Button.astro";
+import Media from "../components/Media.astro";
+import Steps from "../components/Steps.astro";
+import FAQ from "../components/FAQ.astro";
+import CTA from "../components/CTA.astro";
+import { services } from "../data/services";
+import { caseStudies } from "../data/caseStudies";
+
+const metrics = [
+  { value: "12+", label: "years of combined advisory experience" },
+  { value: "85+", label: "focused engagements supported" },
+  { value: "24", label: "markets reached through client work" },
+  { value: "92%", label: "of surveyed clients would recommend us" },
+];
+const why = [
+  { title: "Perspective that sees the bigger picture", text: "We connect strategy, finance and operations so decisions reinforce each other." },
+  { title: "Advice built around your business", text: "Recommendations fit your people, resources and constraints, not a template." },
+  { title: "A plan that goes beyond the slide deck", text: "Clear owners, sequencing and measures so work actually moves." },
+  { title: "Progress with purpose", text: "We keep outcomes visible and adjust as you learn." },
+];
+const approach = [
+  { title: "Listen & understand", text: "Start with your goals, context and constraints." },
+  { title: "Assess & align", text: "Find what matters most and align the leadership team." },
+  { title: "Plan & prioritise", text: "Turn choices into a sequenced, resourced plan." },
+  { title: "Execute & improve", text: "Support delivery and review progress together." },
+];
+const industries = ["Professional Services", "Technology & SaaS", "Consumer & Retail", "Healthcare & Wellness", "Manufacturing & Distribution", "Financial & Business Services"];
+const quotes = [
+  { quote: "They helped us see the few decisions that mattered and left us with a plan the whole team believed in.", name: "Samira Patel", role: "CEO, Brightwater Labs" },
+  { quote: "Practical, structured and honest. The recommendations were ones we could start acting on the next week.", name: "Tom Whitaker", role: "Managing Director, Cedar & Co" },
+];
+const faqs = [
+  { q: "Who do you work with?", a: "Founders, executives and leadership teams facing growth, change or performance questions across a range of sectors." },
+  { q: "How does an engagement begin?", a: "With a short conversation about your goals and obstacles, followed by a proposed scope and timeline." },
+  { q: "Can you support implementation?", a: "Yes. We can stay involved through delivery, or hand over a plan your team runs itself." },
+  { q: "Do you offer one-off advisory sessions?", a: "Yes. Focused sessions are available for a specific decision or challenge." },
+  { q: "How do you measure success?", a: "We agree measures up front and review them with you as work progresses." },
+];
 ---
-<Fragment set:html={full} />
+<BaseLayout>
+  <section class="hero section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Business growth strategy</span>
+        <h1>Make your next move your strongest one.</h1>
+        <p class="lead">We give leadership teams the perspective, structure and support to decide with confidence and follow through.</p>
+        <div class="actions"><Button href="/contact">Book a Consultation</Button><Button href="/services" variant="secondary">Explore Our Services</Button></div>
+        <p class="hero__stat"><strong>92%</strong> of surveyed clients would recommend our team</p>
+      </div>
+      <Media ratio="1 / 1" alt="Hero image placeholder" />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Trusted by forward-thinking teams" title="A trusted partner for teams building what's next." intro="We work with founders, executives and leadership teams through change, growth and performance challenges." />
+      <p class="logos">Aldermoor Software · Fieldstone Supply · Larkspur Goods · Brightwater Labs · Cedar &amp; Co</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <SectionHeading eyebrow="About Stravelle" title="Good strategy creates direction. Great execution creates momentum." intro="Consistent decisions, backed by focus, people and systems, are what drive lasting growth." />
+        <Button href="/about" variant="secondary">Get to Know Stravelle</Button>
+      </div>
+      <div class="gallery"><Media ratio="3 / 4" /><Media ratio="4 / 3" /><Media ratio="1 / 1" /><Media ratio="3 / 4" /></div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHeading eyebrow="Key metrics" title="Progress you can measure, built on experience." />
+      <div class="grid grid--4">
+        {metrics.map((m) => <div class="metric"><strong>{m.value}</strong><span>{m.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="What we do" title="The right expertise for your next stage of growth." />
+      <div class="grid grid--3">
+        {services.map((s, i) => (
+          <article class="card">
+            <span class="num">{String(i + 1).padStart(2, "0")}</span>
+            <h4>{s.title}</h4><p>{s.summary}</p>
+            <a class="link-arrow" href={`/services/${s.slug}`}>Explore</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Why Stravelle" title="Clear thinking. Practical action. Progress you can measure." />
+      <div class="grid grid--2">
+        {why.map((w) => <div class="card"><h4>{w.title}</h4><p>{w.text}</p></div>)}
+      </div>
+      <p class="spaced"><Button href="/contact">Book a Consultation</Button></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Our approach" title="A focused process from first question to forward motion." />
+      <Steps items={approach} />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Industries" title="Adaptable across sectors." />
+      <div class="grid grid--3">{industries.map((i) => <div class="tile">{i}</div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Case studies" title="Real challenges. Thoughtful solutions. Meaningful progress." />
+      <div class="grid grid--2">
+        {caseStudies.slice(0, 2).map((c) => (
+          <article class="card">
+            <span class="eyebrow">{c.tags}</span>
+            <h4>{c.title}</h4><p>{c.summary}</p>
+            <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
+          </article>
+        ))}
+      </div>
+      <p class="spaced"><Button href="/case-studies" variant="secondary">View All Case Studies</Button></p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Client voices" title="Trusted by leaders who value clarity." />
+      <div class="grid grid--2">
+        {quotes.map((q) => (
+          <figure class="card quote">
+            <blockquote>“{q.quote}”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">{q.name[0]}</span><span><strong>{q.name}</strong><br />{q.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="note">Sample testimonials for demonstration.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <SectionHeading eyebrow="FAQ" title="Questions leaders often ask us." intro="Can't find what you need? Our team is happy to help." />
+        <FAQ items={faqs} />
+        <p class="spaced"><Button href="/contact" variant="secondary">Contact Our Team</Button></p>
+      </div>
+      <Media ratio="3 / 2" />
+    </div>
+  </section>
+
+  <CTA eyebrow="Let's talk" title="Your next chapter starts with a conversation." text="Share your goals and obstacles and we'll suggest a practical next step." label="Talk to Our Team" />
+</BaseLayout>
+
+<style>
+  .hero { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
+  .hero__stat { margin-top: var(--space-8); color: var(--color-muted); }
+  .hero__stat strong { color: var(--color-ink); font-size: 1.6rem; margin-right: .4rem; }
+  .logos { color: var(--color-muted); font-weight: 600; letter-spacing: .02em; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
+  .metric strong { display: block; font-size: clamp(2.4rem, 2rem + 2vw, 3.6rem); font-weight: 650; color: var(--color-on-dark); letter-spacing: -0.03em; }
+  .metric span { color: var(--color-on-dark-muted); }
+  .tile { border: 1px solid var(--color-line); background: #fff; border-radius: var(--radius); padding: var(--space-8) var(--space-6); font-weight: 600; color: var(--color-ink); }
+  .quote { margin: 0; } .quote blockquote { margin: 0 0 var(--space-6); font-size: var(--text-lg); color: var(--color-ink); }
+  .quote figcaption { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); }
+  .avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-brand); color: #fff; font-weight: 700; }
+  .spaced { margin-top: var(--space-8); } .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
+</style>

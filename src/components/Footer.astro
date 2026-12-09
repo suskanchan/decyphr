@@ -1,42 +1,60 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
 <footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a class="brand" href="/">Stravelle</a>
-      <p>Strategy, financial insight, and operational discipline for leadership teams ready to move forward with clarity.</p>
+  <div class="container grid-footer">
+    <div>
+      <a class="brand" href="/">{site.name}</a>
+      <p class="tag">{site.tagline}</p>
+      <ul class="social">
+        {site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+      </ul>
     </div>
-
-    <div class="footer-links">
-      <p class="eyebrow">Explore</p>
-      <a href="/">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#case-studies">Case Studies</a>
-      <a href="#insights">Insights</a>
-      <a href="#contact">Careers</a>
-      <a href="#contact">Contact</a>
+    <div>
+      <h4>Company</h4>
+      <ul>{site.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </div>
-
-    <div class="footer-contact">
-      <p class="eyebrow">Get in touch</p>
-      <a href="mailto:hello@stravelle.example">hello@stravelle.example</a>
-      <a href="tel:+14155550186">+1 (415) 555-0186</a>
-      <p>1200 Market Street, Suite 900, San Francisco, CA 94103, USA</p>
-      <p>Monday–Friday, 9:00 AM–5:30 PM PT</p>
+    <div>
+      <h4>Get in touch</h4>
+      <address>
+        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+        <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>{site.contact.phone}</a><br />
+        {site.contact.address}<br />
+        {site.contact.hours}
+      </address>
     </div>
-
-    <div class="footer-newsletter">
-      <p class="eyebrow">Newsletter</p>
-      <p>A clearer perspective, delivered occasionally. Practical ideas on strategy, finance, and operations.</p>
-      <form action="#" method="get">
-        <label class="sr-only" for="newsletter-email">Email address</label>
-        <input id="newsletter-email" type="email" placeholder="Your email address" />
-        <button type="submit">Subscribe ↗</button>
+    <div>
+      <h4>Stravelle Insights</h4>
+      <p>Occasional notes on strategy, finance and operations.</p>
+      <form class="news" action="#" method="post">
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" type="email" name="email" placeholder="Your email" required />
+        <button type="submit">Subscribe</button>
       </form>
     </div>
   </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Stravelle Consulting Group. All rights reserved.</p>
-    <div><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div>
+  <div class="container bottom">
+    <p>© {year} {site.copyright}. All rights reserved.</p>
+    <ul>{site.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
   </div>
 </footer>
+<style>
+  .site-footer { background: var(--color-dark); color: var(--color-on-dark-muted); padding-top: var(--space-16); font-size: var(--text-sm); }
+  .grid-footer { display: grid; gap: var(--space-12); padding-bottom: var(--space-12); }
+  @media (min-width: 720px) { .grid-footer { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid-footer { grid-template-columns: 1.3fr .8fr 1.4fr 1.4fr; } }
+  .brand { font-size: 1.4rem; font-weight: 700; color: var(--color-on-dark); text-decoration: none; letter-spacing: -0.03em; }
+  h4 { color: var(--color-on-dark); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .12em; margin-bottom: var(--space-4); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: var(--space-2); }
+  a { text-decoration: none; } a:hover { color: #fff; text-decoration: underline; }
+  address { font-style: normal; line-height: 1.8; }
+  .tag { margin-top: var(--space-4); max-width: 32ch; }
+  .social { display: flex; gap: var(--space-4); margin-top: var(--space-4); }
+  .news { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .news input { flex: 1 1 160px; padding: .75rem 1rem; border-radius: 999px; border: 1px solid var(--color-line-on-dark); background: transparent; color: #fff; font: inherit; }
+  .news button { padding: .75rem 1.25rem; border-radius: 999px; border: 0; background: var(--color-accent); color: var(--color-dark); font: inherit; font-weight: 600; cursor: pointer; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); border-top: 1px solid var(--color-line-on-dark); }
+  .bottom p { margin: 0; } .bottom ul { display: flex; gap: var(--space-6); } .bottom li { margin: 0; }
+</style>

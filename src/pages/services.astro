@@ -1,4 +1,98 @@
 ---
-import full from "../content/services-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Media from "../components/Media.astro";
+import Steps from "../components/Steps.astro";
+import FAQ from "../components/FAQ.astro";
+import CTA from "../components/CTA.astro";
+import { services } from "../data/services";
+
+const outcomes = ["Shared direction for leadership and teams", "Stronger financial visibility and decision-making", "More effective processes and clearer accountability", "A practical roadmap tied to business priorities"];
+const challenges = ["Growth without clear direction", "Limited visibility into performance and cash", "Slow or inconsistent processes", "Busy teams without shared priorities"];
+const process = [
+  { title: "Understand", text: "Clarify goals and current reality." },
+  { title: "Identify", text: "Pinpoint the most important opportunities." },
+  { title: "Agree", text: "Set priorities, ownership and measures." },
+  { title: "Support", text: "Back execution and review progress." },
+];
+const expect = ["A clear view of the challenge and the opportunity", "Recommendations fitted to your organisation", "Practical next steps with accountable owners", "A way to track progress over time"];
+const tiers = [
+  { title: "Focused advisory", text: "A short, defined engagement for one decision or challenge." },
+  { title: "Strategic project", text: "A structured project with agreed milestones and deliverables." },
+  { title: "Ongoing partnership", text: "Continued advisory and implementation support as priorities evolve." },
+];
+const faqs = [
+  { q: "Is this right for my business?", a: "If you are facing growth, change or performance questions, probably yes. A short conversation will tell us both quickly." },
+  { q: "Can this work alongside our existing team?", a: "Yes. We work with your people and aim to build their capability, not replace it." },
+  { q: "How long does an engagement take?", a: "From a few weeks for focused advisory to several months for a strategic project. We agree scope and timing up front." },
+];
 ---
-<Fragment set:html={full} />
+<BaseLayout title="Services" description="Strategic planning, financial consulting and operations management for leadership teams.">
+  <PageHero eyebrow="Our services" title="Expertise that connects strategy with execution." intro="Business challenges cross departments. We combine strategic, financial and operational perspectives so your decisions support each other." ratio="4 / 5" />
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Our expertise" title="Three disciplines, one connected approach." />
+      <div class="grid grid--3">
+        {services.map((s, i) => (
+          <article class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{s.title}</h4><p>{s.summary}</p><a class="link-arrow" href={`/services/${s.slug}`}>Explore {s.title}</a></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <SectionHeading eyebrow="Outcomes" title="What this work helps you achieve." />
+      <ul class="ticks">{outcomes.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHeading eyebrow="Challenges" title="Where leadership teams most often get stuck." />
+      <div class="grid grid--4">
+        {challenges.map((c, i) => <div class="chal"><span class="num">{String(i + 1).padStart(2, "0")}</span><p>{c}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="How we work" title="A clear path from insight to action." />
+      <Steps items={process} />
+      <div class="gap"><Media ratio="21 / 9" /></div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container split">
+      <SectionHeading eyebrow="What you can expect" title="Practical outputs your team can use." />
+      <ul class="ticks">{expect.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Ways to work with us" title="Choose the level of support that fits." intro="Every engagement is shaped around your priorities, timeline and team." />
+      <div class="grid grid--3">{tiers.map((t, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{t.title}</h4><p>{t.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container split">
+      <div><SectionHeading eyebrow="FAQ" title="Questions about working together." /><FAQ items={faqs} /></div>
+      <Media ratio="4 / 5" />
+    </div>
+  </section>
+
+  <CTA eyebrow="Next step" title="Ready to move from questions to a clear plan?" text="Tell us about your challenge and the outcome you want." label="Discuss Your Needs" />
+</BaseLayout>
+<style>
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .ticks li { padding: var(--space-4) 0 var(--space-4) 2.2rem; border-bottom: 1px solid var(--color-line); position: relative; color: var(--color-ink); font-weight: 500; }
+  .ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--color-brand); font-weight: 700; }
+  .chal { border-top: 1px solid var(--color-line-on-dark); padding-top: var(--space-4); } .chal .num { color: var(--color-accent); } .chal p { color: var(--color-on-dark); font-weight: 500; margin-top: var(--space-2); }
+  .gap { margin-top: var(--space-12); }
+</style>

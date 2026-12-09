@@ -1,4 +1,50 @@
 ---
-import full from "../content/careers-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Media from "../components/Media.astro";
+import Button from "../components/Button.astro";
+import CTA from "../components/CTA.astro";
+
+const values = ["Curiosity and intellectual honesty", "A practical, solutions-focused mindset", "Clear communication and collaboration", "Ownership, reliability and follow-through", "Respect for different perspectives"];
+const roles = [
+  { title: "Business Analyst", type: "Full-time", location: "San Francisco (Hybrid)", text: "Research, analyse and turn findings into clear recommendations for client teams." },
+  { title: "Consulting Associate", type: "Full-time", location: "San Francisco (Hybrid)", text: "Help structure client challenges and plan implementation alongside senior advisors." },
+];
 ---
-<Fragment set:html={full} />
+<BaseLayout title="Careers" description="Join a small, senior team doing thoughtful work for ambitious organisations.">
+  <PageHero eyebrow="Careers at Stravelle" title="Bring thoughtful ideas. Make meaningful progress." intro="We collaborate closely, care about outcomes and learn from every engagement." />
+  <section class="section section--surface">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Life at Stravelle</span>
+        <h3>Varied, collaborative work grounded in real challenges.</h3>
+        <p>You'll work on different problems across sectors, with colleagues who share what they know.</p>
+        <h4>What we value</h4>
+        <ul class="values">{values.map((v) => <li>{v}</li>)}</ul>
+      </div>
+      <Media ratio="3 / 2" />
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Open positions" title="Current opportunities." intro="Join a small, senior team doing thoughtful work for ambitious organisations." />
+      <div class="roles">
+        {roles.map((r) => (
+          <article class="card role">
+            <div><span class="meta">{r.type} · {r.location}</span><h4>{r.title}</h4><p>{r.text}</p></div>
+            <Button href={`mailto:careers@stravelle.example?subject=${encodeURIComponent(r.title)}`}>Apply for this role</Button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA eyebrow="Get in touch" title="Don't see the right role?" text="Send a general application to careers@stravelle.example." label="Email Our Team" href="mailto:careers@stravelle.example" />
+</BaseLayout>
+<style>
+  .values { list-style: none; margin: 0; padding: 0; } .values li { padding: .55rem 0 .55rem 1.6rem; position: relative; border-bottom: 1px solid var(--color-line); }
+  .values li::before { content: "•"; position: absolute; left: 0; color: var(--color-brand); }
+  .roles { display: grid; gap: var(--space-6); }
+  .role { display: grid; gap: var(--space-6); align-items: center; } @media (min-width: 800px) { .role { grid-template-columns: 1fr auto; } }
+  .role:hover { transform: none; box-shadow: none; } .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); } .role h4 { margin: var(--space-2) 0; } .role p { margin: 0; }
+</style>

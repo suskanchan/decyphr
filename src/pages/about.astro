@@ -1,4 +1,82 @@
 ---
-import full from "../content/about-full.html?raw";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import Button from "../components/Button.astro";
+import Media from "../components/Media.astro";
+import CTA from "../components/CTA.astro";
+
+const principles = [
+  { title: "Start with understanding", text: "We listen before we recommend." },
+  { title: "Be clear about what matters", text: "We focus on the decisions with the most impact." },
+  { title: "Make it practical", text: "Plans fit your real people, resources and constraints." },
+  { title: "Work in partnership", text: "Your team is involved and shares ownership." },
+  { title: "Stay accountable", text: "Outcomes and learning stay visible throughout." },
+];
+const team = [
+  { name: "Rowan Hale", role: "Managing Partner", bio: "Works with executive teams on direction, transformation and growth planning." },
+  { name: "Priya Nair", role: "Director, Financial Advisory", bio: "Focuses on financial visibility, planning discipline and performance management." },
+  { name: "Jordan Ellis", role: "Director, Operations", bio: "Focuses on operating models, process improvement and execution systems." },
+];
 ---
-<Fragment set:html={full} />
+<BaseLayout title="About" description="Learn how Stravelle helps leadership teams make clearer decisions and turn them into lasting progress.">
+  <PageHero eyebrow="Who we are" title="Better business decisions begin with a clearer perspective." intro="We give leadership teams the perspective, structure and support they need to decide with confidence and move important work forward." />
+
+  <section class="section section--surface">
+    <div class="container split">
+      <Media ratio="16 / 9" />
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h3>Every business reaches a point where yesterday's answers stop working.</h3>
+        <p>It might be a new market, growing complexity, stalled performance or a team that has lost alignment. Those moments call for fresh thinking and a steady plan.</p>
+        <p>We bring strategy, finance and operations together so recommendations hold up in the real world, and so your team can carry them forward.</p>
+        <div class="grid grid--2 mv">
+          <div><h4>Our mission</h4><p>Make better decisions more accessible and help turn them into lasting progress.</p></div>
+          <div><h4>Our vision</h4><p>Organisations that grow deliberately, operate confidently and create lasting value.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Our principles" title="How we work with every client." intro="Five commitments that apply from the first conversation to the final review." />
+      <div class="grid grid--3">
+        {principles.map((p, i) => <div class="card"><span class="num">{String(i + 1).padStart(2, "0")}</span><h4>{p.title}</h4><p>{p.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="Leadership" title="The people guiding your progress." intro="Experienced advisors across strategy, finance and operations." />
+      <div class="grid grid--3">
+        {team.map((t) => (
+          <article>
+            <Media ratio="4 / 5" alt={`Photo placeholder for ${t.name}`} />
+            <h4 class="name">{t.name}</h4><p class="role">{t.role}</p><p>{t.bio}</p>
+          </article>
+        ))}
+      </div>
+      <p class="note">Sample team members for demonstration.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Careers</span>
+        <h3>Do thoughtful work with people who care about progress.</h3>
+        <p>We are always interested in curious, collaborative people with fresh ideas.</p>
+        <Button href="/careers" variant="secondary">Explore Careers</Button>
+      </div>
+      <Media ratio="3 / 2" />
+    </div>
+  </section>
+
+  <CTA eyebrow="Start here" title="Let's make progress with purpose." text="Bring your biggest question and we'll help you find a starting point." label="Start a Conversation" />
+</BaseLayout>
+<style>
+  .mv { margin-top: var(--space-8); } .name { margin: var(--space-4) 0 var(--space-1); } .role { color: var(--color-brand); font-weight: 600; font-size: var(--text-sm); margin-bottom: var(--space-2); }
+  .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
+</style>

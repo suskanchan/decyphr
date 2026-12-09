@@ -1,14 +1,50 @@
+---
+import { site } from "../data/site";
+import Button from "./Button.astro";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+---
 <header class="site-header">
-  <a class="brand" href="/" aria-label="Stravelle home">Stravelle</a>
-
-  <nav aria-label="Main navigation">
-    <a href="/">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#case-studies">Case Studies</a>
-    <a href="#insights">Insights</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <a class="header-cta" href="#contact">Book a Consultation <span aria-hidden="true">↗</span></a>
+  <div class="container inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>{site.name}</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span class="sr-only">Toggle menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+    <nav id="primary-nav" class="nav" aria-label="Primary" data-nav>
+      <ul>
+        {site.nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <Button href="/contact">Book a Consultation</Button>
+    </nav>
+  </div>
 </header>
+<script>
+  const toggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-nav]");
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    nav?.toggleAttribute("data-open", !open);
+  });
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-line); }
+  .inner { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: var(--space-6); }
+  .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink); text-decoration: none; }
+  .nav { display: none; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-6); }
+  .nav a:not(.btn) { text-decoration: none; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-soft); padding-block: .4rem; border-bottom: 2px solid transparent; }
+  .nav a[aria-current="page"], .nav a:not(.btn):hover { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+  .toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--color-line); border-radius: 12px; cursor: pointer; }
+  .bars, .bars::before { content: ""; display: block; width: 18px; height: 2px; background: var(--color-ink); position: relative; }
+  .bars::before { position: absolute; top: -6px; box-shadow: 0 12px 0 var(--color-ink); }
+  .nav[data-open] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); position: absolute; top: var(--header-h); left: 0; right: 0; padding: var(--space-6) 1.25rem var(--space-8); background: #fff; border-bottom: 1px solid var(--color-line); }
+  .nav[data-open] ul { flex-direction: column; gap: var(--space-3); }
+  @media (min-width: 960px) {
+    .toggle { display: none; }
+    .nav, .nav[data-open] { display: flex; position: static; flex-direction: row; align-items: center; gap: var(--space-8); padding: 0; border: 0; background: none; }
+    .nav[data-open] ul { flex-direction: row; gap: var(--space-6); }
+  }
+</style>
