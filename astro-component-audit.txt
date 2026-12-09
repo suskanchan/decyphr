@@ -1,0 +1,830 @@
+
+======================================================================
+FILE: src/pages/index.astro
+======================================================================
+
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Metrics from "../components/Metrics.astro";
+import Services from "../components/Services.astro";
+import WhyStravelle from "../components/WhyStravelle.astro";
+import Approach from "../components/Approach.astro";
+import Industries from "../components/Industries.astro";
+import CaseStudies from "../components/CaseStudies.astro";
+import Testimonials from "../components/Testimonials.astro";
+import FAQ from "../components/FAQ.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+---
+<Layout>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Metrics />
+    <Services />
+    <WhyStravelle />
+    <Approach />
+    <Industries />
+    <CaseStudies />
+    <Testimonials />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
+
+
+======================================================================
+FILE: src/styles/global.css
+======================================================================
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/H5EOHLIZH5K7IZK6SGYJI75L4KV6FUO7.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  font-family: "Switzer", sans-serif;
+  color: #20231f;
+  background: #f4f3ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --page-bg: #f4f3ef;
+  --ink: #20231f;
+  --muted: #777a72;
+  --line: #d9d8d0;
+  --accent: #354b3d;
+  --gutter: clamp(24px, 6vw, 96px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+section { scroll-margin-top: 90px; }
+.section { padding: 120px var(--gutter); }
+.eyebrow {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.045em; }
+h2 { max-width: 780px; margin-bottom: 24px; font-size: clamp(38px, 5vw, 68px); line-height: 1.04; }
+.section-heading { max-width: 760px; margin-bottom: 58px; }
+.section-heading > p:last-of-type { max-width: 590px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.text-link { display: inline-flex; align-items: center; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid currentColor; font-size: 13px; }
+.button { display: inline-flex; align-items: center; gap: 24px; padding: 17px 21px; font-size: 13px; }
+.button-primary { color: #fff; background: var(--accent); }
+.button-secondary { border: 1px solid var(--line); }
+
+/* Header */
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 86px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 25px; font-weight: 500; letter-spacing: -.06em; }
+.site-header nav { display: flex; align-items: center; gap: clamp(16px, 2.3vw, 34px); }
+.site-header nav a, .header-cta { font-size: 12px; }
+.header-cta { display: inline-flex; gap: 18px; align-items: center; padding: 14px 17px; border: 1px solid var(--line); }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  min-height: 680px;
+  padding: 70px var(--gutter) 90px;
+}
+.hero-copy { max-width: 650px; }
+.hero h1 { max-width: 640px; margin-bottom: 28px; font-size: clamp(54px, 7vw, 96px); line-height: .98; }
+.hero-description { max-width: 540px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-stat { display: flex; align-items: center; gap: 18px; margin-top: 55px; }
+.hero-stat strong { font-size: 48px; font-weight: 400; letter-spacing: -.06em; }
+.hero-stat span { max-width: 150px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.hero-visual { height: 540px; overflow: hidden; }
+.hero-visual img { height: 100%; }
+
+/* About and metrics */
+.about-intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 5vw; align-items: start; margin-bottom: 65px; }
+.about-intro .eyebrow { padding-top: 12px; }
+.about-intro h2 { margin: 0; }
+.about-intro > p:last-child { grid-column: 2; max-width: 560px; color: var(--muted); line-height: 1.7; }
+.about-content { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8vw; align-items: center; }
+.about-image { height: 440px; }
+.about-image img { height: 100%; }
+.about-copy h3 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; }
+.about-copy p { max-width: 480px; color: var(--muted); line-height: 1.8; }
+.about-copy .text-link { margin-top: 18px; }
+.metrics { background: #e9e8e1; }
+.metrics-heading { max-width: 720px; margin-bottom: 65px; }
+.metrics-heading > p:last-child { color: var(--muted); line-height: 1.7; }
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.metric { display: flex; flex-direction: column; gap: 15px; padding: 30px 22px 0 0; }
+.metric strong { font-size: clamp(42px, 5vw, 68px); font-weight: 300; letter-spacing: -.06em; }
+.metric span { max-width: 170px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { padding-top: 20px; border-top: 1px solid var(--line); }
+.service-number { display: block; margin-bottom: 24px; color: var(--muted); font-size: 12px; }
+.service-card img { height: 240px; margin-bottom: 28px; }
+.service-card h3 { margin-bottom: 15px; font-size: 30px; }
+.service-card p { min-height: 110px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.service-card .text-link { margin-top: 12px; }
+
+/* Why Stravelle */
+.why { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8vw; align-items: center; background: #e9e8e1; }
+.why-visual { height: 650px; }
+.why-visual img { height: 100%; }
+.why-content > p:not(.eyebrow) { max-width: 540px; color: var(--muted); line-height: 1.7; }
+.why-content > .button { margin: 15px 0 40px; }
+.why-points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.why-points article { padding-top: 18px; border-top: 1px solid var(--line); }
+.why-points h3 { margin-bottom: 9px; font-size: 20px; }
+.why-points p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+/* Approach and industries */
+.approach-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.approach-grid article { padding-top: 22px; border-top: 1px solid var(--line); }
+.approach-grid article > span { color: var(--muted); font-size: 12px; }
+.approach-grid h3 { margin: 35px 0 14px; font-size: 27px; }
+.approach-grid p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.industries { background: #e9e8e1; }
+.industries-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.industries-grid > div { display: flex; justify-content: space-between; padding: 25px 8px 25px 0; border-top: 1px solid var(--line); font-size: 20px; }
+.industries-grid span { color: var(--muted); }
+
+/* Case studies and testimonials */
+.case-grid, .testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.case-card img { height: 360px; margin-bottom: 25px; }
+.case-card h3 { margin-bottom: 14px; font-size: 34px; }
+.case-card > p:not(.eyebrow) { max-width: 540px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.case-card .text-link { margin-top: 12px; }
+.testimonials { background: #e9e8e1; }
+.testimonial-card { display: grid; grid-template-columns: 150px 1fr; gap: 25px; align-items: center; padding-top: 25px; border-top: 1px solid var(--line); }
+.testimonial-card img { width: 150px; height: 150px; border-radius: 50%; }
+.testimonial-card .eyebrow { margin: 0; }
+
+/* FAQ, contact and footer */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; align-items: center; }
+.faq-image { height: 420px; }
+.faq-image img { height: 100%; }
+.faq-content > p:not(.eyebrow) { color: var(--muted); line-height: 1.7; }
+.faq-content .text-link { margin-top: 15px; }
+.contact { text-align: center; background: #354b3d; color: #fff; }
+.contact h2 { max-width: 850px; margin: 0 auto 25px; }
+.contact > p:not(.eyebrow) { max-width: 570px; margin: 0 auto 30px; color: #d4dbd4; line-height: 1.7; }
+.contact .eyebrow { color: #d4dbd4; }
+.contact .button-primary { color: var(--ink); background: var(--page-bg); }
+.site-footer { padding: 75px var(--gutter) 25px; background: #202a24; color: #f4f3ef; }
+.footer-main { display: grid; grid-template-columns: 1.2fr .7fr 1fr 1fr; gap: 45px; padding-bottom: 75px; }
+.footer-brand > p, .footer-newsletter > p:not(.eyebrow), .footer-contact > p:not(.eyebrow) { max-width: 280px; color: #b8c0b8; font-size: 13px; line-height: 1.7; }
+.footer-links, .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
+.footer-links a, .footer-contact a { font-size: 13px; }
+.site-footer .eyebrow { color: #b8c0b8; }
+.footer-newsletter form { display: flex; border-bottom: 1px solid #778078; }
+.footer-newsletter input { width: 100%; min-width: 0; padding: 13px 0; border: 0; outline: 0; color: white; background: transparent; font-size: 12px; }
+.footer-newsletter button { border: 0; color: white; background: transparent; cursor: pointer; white-space: nowrap; font-size: 12px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid #536057; color: #b8c0b8; font-size: 11px; }
+.footer-bottom div { display: flex; gap: 25px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (max-width: 900px) {
+  .site-header nav { display: none; }
+  .hero { min-height: auto; grid-template-columns: 1fr 1fr; }
+  .hero-visual { height: 430px; }
+  .about-intro { grid-template-columns: 1fr; gap: 10px; }
+  .about-intro > p:last-child { grid-column: 1; }
+  .why { gap: 5vw; }
+  .why-visual { height: 520px; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .section { padding: 78px 22px; }
+  .site-header { min-height: 72px; padding: 0 22px; }
+  .header-cta { padding: 11px 12px; font-size: 11px; }
+  .hero { grid-template-columns: 1fr; gap: 42px; padding: 65px 22px 75px; }
+  .hero h1 { font-size: clamp(52px, 14vw, 76px); }
+  .hero-visual { height: 390px; }
+  .hero-stat { margin-top: 38px; }
+  .about-content, .why, .faq { grid-template-columns: 1fr; gap: 35px; }
+  .about-image, .faq-image { height: 320px; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; row-gap: 35px; }
+  .services-grid, .approach-grid, .case-grid, .testimonial-grid { grid-template-columns: 1fr; }
+  .service-card p { min-height: 0; }
+  .why-visual { height: 380px; }
+  .why-points { gap: 20px; }
+  .industries-grid { grid-template-columns: 1fr; }
+  .case-card img { height: 280px; }
+  .testimonial-card { grid-template-columns: 100px 1fr; }
+  .testimonial-card img { width: 100px; height: 100px; }
+  .footer-main { grid-template-columns: 1fr; gap: 38px; }
+  .footer-bottom { flex-direction: column; }
+}
+
+
+======================================================================
+FILE: src/components/About.astro
+======================================================================
+
+<section class="about section" id="about">
+  <div class="about-intro">
+    <p class="eyebrow">About Stravelle</p>
+    <h2>A trusted partner for teams building what’s next.</h2>
+    <p>We work alongside founders, executives, and leadership teams to navigate change, improve performance, and create lasting value.</p>
+  </div>
+
+  <div class="about-content">
+    <div class="about-image">
+      <img src="/assets/s4NvFh4NSq5xfgCf8yMxesyvnJE.jpg" alt="Modern office interior with plants" loading="lazy" />
+    </div>
+    <div class="about-copy">
+      <h3>Growth rarely comes from one big decision.</h3>
+      <p>It comes from making the right decisions consistently—and having the focus, people, and systems to bring them to life. Stravelle partners with leadership teams to connect long-term ambition with the practical steps that make progress real.</p>
+      <a class="text-link" href="#contact">Get to Know Stravelle <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Approach.astro
+======================================================================
+
+<section class="approach section">
+  <div class="section-heading">
+    <p class="eyebrow">Our Approach</p>
+    <h2>A focused process from first question to forward motion.</h2>
+    <p>Every engagement follows a clear rhythm, so you always know what happens next and why it matters.</p>
+  </div>
+
+  <div class="approach-grid">
+    <article><span>01</span><h3>Understand</h3><p>We learn how your business works, where it wants to go, and what is getting in the way.</p></article>
+    <article><span>02</span><h3>Discover</h3><p>We examine the facts, identify the highest-value opportunities, and align key stakeholders.</p></article>
+    <article><span>03</span><h3>Plan</h3><p>We shape a practical roadmap with clear ownership, milestones, and measures of success.</p></article>
+    <article><span>04</span><h3>Deliver</h3><p>We support implementation, review progress, and adapt as your business evolves.</p></article>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/CaseStudies.astro
+======================================================================
+
+<section class="case-studies section" id="case-studies">
+  <div class="section-heading">
+    <p class="eyebrow">Featured Case Studies</p>
+    <h2>Real challenges. Thoughtful solutions. Meaningful progress.</h2>
+    <p>Explore how a clear strategy and focused execution can help organizations solve complex problems and build stronger foundations for growth.</p>
+    <a class="text-link" href="#contact">View All Case Studies <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="case-grid">
+    <article class="case-card">
+      <img src="/assets/hXCEBzRygTEafYzoWH0KMJ2Xxxw%5C.jpg" alt="Technology company growth strategy" loading="lazy" />
+      <p class="eyebrow">Tech · Strategy</p>
+      <h3>Creating a scalable growth plan</h3>
+      <p>A growing technology company needed to focus its market approach and align its leadership team. Stravelle helped define priority segments, clarify its value proposition, and build a 12-month growth roadmap.</p>
+      <a class="text-link" href="#contact">Read Case Study <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="case-card">
+      <img src="/assets/eRacqP58lkKyukHnPd3RT3UDdsg.jpg" alt="Operational performance improvement" loading="lazy" />
+      <p class="eyebrow">Distribution · Ops</p>
+      <h3>Improving operational performance</h3>
+      <p>A regional distributor was experiencing process friction across teams. We mapped key workflows, identified bottlenecks, and developed an improvement plan with clear ownership.</p>
+      <a class="text-link" href="#contact">Read Case Study <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Contact.astro
+======================================================================
+
+<section class="contact section" id="contact">
+  <p class="eyebrow">Let’s Talk</p>
+  <h2>Your next chapter starts with a conversation.</h2>
+  <p>Tell us where you want to go and what’s standing in the way. We’ll help you identify a practical next step.</p>
+  <a class="button button-primary" href="mailto:hello@stravelle.example">Talk to Our Team <span aria-hidden="true">↗</span></a>
+</section>
+
+
+======================================================================
+FILE: src/components/FAQ.astro
+======================================================================
+
+<section class="faq section" id="faq">
+  <div class="faq-image">
+    <img src="/assets/2BzQ9UpchwxA4AX1ntzC0prVxuo.jpg" alt="" loading="lazy" />
+  </div>
+  <div class="faq-content">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions leaders often ask us.</h2>
+    <p>Can’t find what you’re looking for? Our team is happy to help.</p>
+    <a class="text-link" href="#contact">Contact Our Team <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Footer.astro
+======================================================================
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/">Stravelle</a>
+      <p>Strategy, financial insight, and operational discipline for leadership teams ready to move forward with clarity.</p>
+    </div>
+
+    <div class="footer-links">
+      <p class="eyebrow">Explore</p>
+      <a href="/">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Careers</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-contact">
+      <p class="eyebrow">Get in touch</p>
+      <a href="mailto:hello@stravelle.example">hello@stravelle.example</a>
+      <a href="tel:+14155550186">+1 (415) 555-0186</a>
+      <p>1200 Market Street, Suite 900, San Francisco, CA 94103, USA</p>
+      <p>Monday–Friday, 9:00 AM–5:30 PM PT</p>
+    </div>
+
+    <div class="footer-newsletter">
+      <p class="eyebrow">Newsletter</p>
+      <p>A clearer perspective, delivered occasionally. Practical ideas on strategy, finance, and operations.</p>
+      <form action="#" method="get">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="Your email address" />
+        <button type="submit">Subscribe ↗</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Stravelle Consulting Group. All rights reserved.</p>
+    <div><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a></div>
+  </div>
+</footer>
+
+
+======================================================================
+FILE: src/components/Header.astro
+======================================================================
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Stravelle home">Stravelle</a>
+
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#case-studies">Case Studies</a>
+    <a href="#insights">Insights</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="header-cta" href="#contact">Book a Consultation <span aria-hidden="true">↗</span></a>
+</header>
+
+
+======================================================================
+FILE: src/components/Hero.astro
+======================================================================
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Business Growth Strategy</p>
+    <h1>Make your next move your strongest one.</h1>
+    <p class="hero-description">
+      We help ambitious businesses find clarity, unlock opportunity, and turn bold goals into measurable progress. From strategic direction to operational execution, Stravelle brings the insight and structure to move you forward.
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#contact">Book a Consultation <span aria-hidden="true">↗</span></a>
+      <a class="button button-secondary" href="#services">Explore Our Services <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-stat">
+      <strong>92%</strong>
+      <span>of surveyed clients would recommend our team</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img
+      src="/assets/pPUdnjjEHOzH5CXxVVzWAIqyzw%5C.png"
+      alt="Stravelle business strategy"
+      fetchpriority="high"
+    />
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Industries.astro
+======================================================================
+
+<section class="industries section">
+  <div class="section-heading">
+    <p class="eyebrow">Industries We Support</p>
+    <h2>Adaptable across sectors.</h2>
+    <p>Our approach is adaptable across sectors. We bring a fresh perspective while respecting the realities of each market.</p>
+  </div>
+
+  <div class="industries-grid">
+    <div>Professional Services <span>↗</span></div>
+    <div>Technology &amp; SaaS <span>↗</span></div>
+    <div>Consumer &amp; Retail <span>↗</span></div>
+    <div>Healthcare &amp; Wellness <span>↗</span></div>
+    <div>Manufacturing &amp; Distribution <span>↗</span></div>
+    <div>Financial &amp; Business Services <span>↗</span></div>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Metrics.astro
+======================================================================
+
+<section class="metrics section">
+  <div class="metrics-heading">
+    <p class="eyebrow">Key Metrics</p>
+    <h2>Progress you can measure, built on experience.</h2>
+    <p>A track record shaped by focused engagements, diverse markets, and long-term client relationships.</p>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric"><strong>12+</strong><span>years of combined advisory experience</span></div>
+    <div class="metric"><strong>85+</strong><span>strategic engagements supported</span></div>
+    <div class="metric"><strong>24</strong><span>markets reached through client work</span></div>
+    <div class="metric"><strong>92%</strong><span>of surveyed clients would recommend our team</span></div>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Services.astro
+======================================================================
+
+<section class="services section" id="services">
+  <div class="section-heading">
+    <p class="eyebrow">What We Do</p>
+    <h2>Good strategy creates direction. Great execution creates momentum.</h2>
+    <p>Whether you’re setting a new direction, improving financial performance, or making your business run better, we bring the perspective and practical support to help you move with confidence.</p>
+  </div>
+
+  <div class="services-grid">
+    <article class="service-card">
+      <span class="service-number">[ 01 ]</span>
+      <img src="/assets/CMsnpuF07030f8YQA05Lmk39za8.jpg" alt="" loading="lazy" />
+      <h3>Strategic Planning</h3>
+      <p>Turn ambition into an actionable roadmap. Align your leadership team around priorities, make informed choices, and build a strategy your organization can execute.</p>
+      <a class="text-link" href="#contact">Explore Strategic Planning <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="service-card">
+      <span class="service-number">[ 02 ]</span>
+      <img src="/assets/vDjHRQ9IzEwT6ySj2VGaHDYApQ.jpg" alt="" loading="lazy" />
+      <h3>Financial Consulting</h3>
+      <p>Build a clearer view of performance and opportunity. Strengthen financial planning, improve visibility, and make decisions grounded in sound analysis.</p>
+      <a class="text-link" href="#contact">Explore Financial Consulting <span aria-hidden="true">↗</span></a>
+    </article>
+
+    <article class="service-card">
+      <span class="service-number">[ 03 ]</span>
+      <img src="/assets/uqxyjg3OVvUoVI6WupdzwibCPc.jpg" alt="" loading="lazy" />
+      <h3>Operations</h3>
+      <p>Create the systems and ways of working that support consistent performance. Simplify processes, clarify accountability, and help your teams deliver more effectively.</p>
+      <a class="text-link" href="#contact">Explore Operations <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Testimonials.astro
+======================================================================
+
+<section class="testimonials section">
+  <div class="section-heading">
+    <p class="eyebrow">Client Voices</p>
+    <h2>Trusted by leaders who value clarity.</h2>
+  </div>
+
+  <div class="testimonial-grid">
+    <article class="testimonial-card">
+      <img src="/assets/kdjdIEUi0mPGzsTGtz3zNm46tns.jpg" alt="" loading="lazy" />
+      <div>
+        <p class="eyebrow">CEO, Northstar Systems</p>
+      </div>
+    </article>
+    <article class="testimonial-card">
+      <img src="/assets/4Gp9jp2UF92IyWPOCEuAd8imYk.jpg" alt="" loading="lazy" />
+      <div>
+        <p class="eyebrow">Managing Director, Everfield Supply</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+======================================================================
+FILE: src/components/Welcome.astro
+======================================================================
+
+---
+import astroLogo from '../assets/astro.svg';
+import background from '../assets/background.svg';
+---
+
+<div id="container">
+	<img id="background" src={background.src} alt="" fetchpriority="high" />
+	<main>
+		<section id="hero">
+			<a href="https://astro.build">
+				<img src={astroLogo.src} width="115" height="48" alt="Astro Homepage" />
+			</a>
+			<h1>
+				To get started, open the{' '}
+				<code>
+					<pre>src/pages</pre>
+				</code>{' '}
+				directory in your project.
+			</h1>
+			<section id="links">
+				<a class="button" href="https://docs.astro.build">
+					Read our docs
+				</a>
+				<a href="https://astro.build/chat">
+					Join our Discord{' '}
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36">
+						<path
+							fill="currentColor"
+							d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"
+						></path>
+					</svg>
+				</a>
+			</section>
+		</section>
+	</main>
+
+	<a href="https://astro.build/blog/astro-7/" id="news" class="box">
+		<svg width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path
+				d="M24.667 12c1.333 1.414 2 3.192 2 5.334 0 4.62-4.934 5.7-7.334 12C18.444 28.567 18 27.456 18 26c0-4.642 6.667-7.053 6.667-14Zm-5.334-5.333c1.6 1.65 2.4 3.43 2.4 5.333 0 6.602-8.06 7.59-6.4 17.334C13.111 27.787 12 25.564 12 22.666c0-4.434 7.333-8 7.333-16Zm-6-5.333C15.111 3.555 16 5.556 16 7.333c0 8.333-11.333 10.962-5.333 22-3.488-.774-6-4-6-8 0-8.667 8.666-10 8.666-20Z"
+				fill="#111827"
+			></path>
+		</svg>
+		<h2>What's New in Astro 7.0?</h2>
+		<p>
+			Rust-powered compiler, advanced routing, AI agent support, and more! Click to explore Astro
+			7.0's new features.
+		</p>
+	</a>
+</div>
+
+<style>
+	#background {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		filter: blur(100px);
+	}
+
+	#container {
+		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+		height: 100%;
+	}
+
+	main {
+		height: 100%;
+		display: flex;
+		justify-content: center;
+	}
+
+	#hero {
+		display: flex;
+		align-items: start;
+		flex-direction: column;
+		justify-content: center;
+		padding: 16px;
+	}
+
+	h1 {
+		font-size: 22px;
+		margin-top: 0.25em;
+	}
+
+	#links {
+		display: flex;
+		gap: 16px;
+	}
+
+	#links a {
+		display: flex;
+		align-items: center;
+		padding: 10px 12px;
+		color: #111827;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	#links a:hover {
+		color: rgb(78, 80, 86);
+	}
+
+	#links a svg {
+		height: 1em;
+		margin-left: 8px;
+	}
+
+	#links a.button {
+		color: white;
+		background: linear-gradient(83.21deg, #3245ff 0%, #bc52ee 100%);
+		box-shadow:
+			inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+			inset 0 -2px 0 rgba(0, 0, 0, 0.24);
+		border-radius: 10px;
+	}
+
+	#links a.button:hover {
+		color: rgb(230, 230, 230);
+		box-shadow: none;
+	}
+
+	pre {
+		font-family:
+			ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono',
+			monospace;
+		font-weight: normal;
+		background: linear-gradient(14deg, #d83333 0%, #f041ff 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+		margin: 0;
+	}
+
+	h2 {
+		margin: 0 0 1em;
+		font-weight: normal;
+		color: #111827;
+		font-size: 20px;
+	}
+
+	p {
+		color: #4b5563;
+		font-size: 16px;
+		line-height: 24px;
+		letter-spacing: -0.006em;
+		margin: 0;
+	}
+
+	code {
+		display: inline-block;
+		background:
+			linear-gradient(66.77deg, #f3cddd 0%, #f5cee7 100%) padding-box,
+			linear-gradient(155deg, #d83333 0%, #f041ff 18%, #f5cee7 45%) border-box;
+		border-radius: 8px;
+		border: 1px solid transparent;
+		padding: 6px 8px;
+	}
+
+	.box {
+		padding: 16px;
+		background: rgba(255, 255, 255, 1);
+		border-radius: 16px;
+		border: 1px solid white;
+	}
+
+	#news {
+		position: absolute;
+		bottom: 16px;
+		right: 16px;
+		max-width: 300px;
+		text-decoration: none;
+		transition: background 0.2s;
+		backdrop-filter: blur(50px);
+	}
+
+	#news:hover {
+		background: rgba(255, 255, 255, 0.55);
+	}
+
+	@media screen and (max-height: 368px) {
+		#news {
+			display: none;
+		}
+	}
+
+	@media screen and (max-width: 768px) {
+		#container {
+			display: flex;
+			flex-direction: column;
+		}
+
+		#hero {
+			display: block;
+			padding-top: 10%;
+		}
+
+		#links {
+			flex-wrap: wrap;
+		}
+
+		#links a.button {
+			padding: 14px 18px;
+		}
+
+		#news {
+			right: 16px;
+			left: 16px;
+			bottom: 2.5rem;
+			max-width: 100%;
+		}
+
+		h1 {
+			line-height: 1.5;
+		}
+	}
+</style>
+
+
+======================================================================
+FILE: src/components/WhyStravelle.astro
+======================================================================
+
+<section class="why section">
+  <div class="why-visual">
+    <img src="/assets/E6cyEfxrM8GluIyeYrrG0Tv6rZs.jpg" alt="Leadership team in a strategy workshop" loading="lazy" />
+  </div>
+
+  <div class="why-content">
+    <p class="eyebrow">Why Stravelle</p>
+    <h2>The right expertise for your next stage of growth.</h2>
+    <p>We bring senior perspective and hands-on support, so recommendations become real progress inside your organization.</p>
+    <a class="button button-primary" href="#contact">Book a Consultation <span aria-hidden="true">↗</span></a>
+
+    <div class="why-points">
+      <article>
+        <h3>Connected thinking</h3>
+        <p>We connect market realities, business goals, and operational constraints.</p>
+      </article>
+      <article>
+        <h3>Built around you</h3>
+        <p>No recycled playbooks. Every engagement starts with your context and priorities.</p>
+      </article>
+      <article>
+        <h3>From insight to action</h3>
+        <p>We work with your team to translate recommendations into action.</p>
+      </article>
+      <article>
+        <h3>Focused on outcomes</h3>
+        <p>We define meaningful measures and keep attention on the outcomes that matter.</p>
+      </article>
+    </div>
+  </div>
+</section>
