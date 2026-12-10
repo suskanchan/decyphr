@@ -1,29 +1,84 @@
 ---
+import fs from "node:fs";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import SectionHeading from "../components/SectionHeading.astro";
 import Media from "../components/Media.astro";
+import Icon from "../components/Icon.astro";
 import CTA from "../components/CTA.astro";
 import { caseStudies } from "../data/caseStudies";
+
 const caseImages = ["/images/case-1.jpg", "/images/case-2.jpg", "/images/case-3.jpg"];
+const heroImg = ["case-hero.jpg", "about-3.jpg"].map((n) => `/images/${n}`).find((p) => fs.existsSync(`./public${p}`));
 ---
 <BaseLayout title="Case Studies" description="Illustrative client stories showing how clear thinking and committed execution create change.">
-  <PageHero eyebrow="Our work" title="Progress is the proof. Explore what focused thinking can make possible." intro="These stories are illustrative. They show how a clear problem definition, a practical plan and committed execution create change." />
-  <section class="section section--surface">
+  <section class="hero">
     <div class="container">
-      <SectionHeading eyebrow="Featured case studies" title="Selected client stories." />
-      <div class="grid grid--3">
+      <div class="hero__top" data-reveal>
+        <div>
+          <span class="eyebrow">Our work</span>
+          <h1>Progress is the proof. Explore what focused thinking can make possible.</h1>
+        </div>
+        <p class="hero__intro">These stories are illustrative. They show how a clear problem definition, a practical plan and committed execution create meaningful change.</p>
+      </div>
+      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" src={heroImg} alt="" /></div>
+    </div>
+  </section>
+
+  <section class="stories">
+    <div class="container">
+      <div class="stories__head" data-reveal>
+        <span class="eyebrow">Featured case studies</span>
+        <h2>Selected client stories.</h2>
+      </div>
+      <div class="grid">
         {caseStudies.map((c, i) => (
-          <article class="card">
-            <Media ratio="3 / 2" src={caseImages[i]} alt={`Illustration for ${c.client}`} />
-            <span class="eyebrow tag">{c.tags}</span>
-            <h3 class="t4">{c.client}</h3><p>{c.summary}</p>
-            <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
+          <article class="scard" data-reveal>
+            <div class="thumb">
+              <a href={`/case-studies/${c.slug}`} tabindex="-1" aria-hidden="true"><Media ratio="1.74 / 1" src={caseImages[i]} alt="" /></a>
+              <span class="chip">{c.tags}</span>
+            </div>
+            <div class="scard__body">
+              <h3><a href={`/case-studies/${c.slug}`}>{c.client}</a></h3>
+              <p>{c.summary}</p>
+            </div>
+            <a class="scard__more" href={`/case-studies/${c.slug}`}>
+              <span>Read Case Study<span class="sr-only">: {c.client}</span></span>
+              <span class="circle" aria-hidden="true"><Icon name="plus" size={16} /></span>
+            </a>
           </article>
         ))}
       </div>
     </div>
   </section>
+
   <CTA eyebrow="Your story" title="Your challenge could be the next story." text="Share your goals and we'll explore where a focused approach could help." label="Discuss Your Challenge" />
 </BaseLayout>
-<style> .tag { margin-top: var(--space-4); } </style>
+<style>
+  .hero { padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0; }
+  .hero__top { display: grid; gap: var(--space-8); align-items: end; margin-bottom: clamp(2rem, 1rem + 3vw, 3.75rem); }
+  @media (min-width: 900px) { .hero__top { grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: var(--space-16); } }
+  .hero__top h1 { max-width: 600px; margin: 0; }
+  .hero__intro { margin: 0; padding-bottom: .5rem; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
+  .hero__img :global(.media) { border-radius: var(--radius-lg); }
+  @media (max-width: 799px) { .hero__img :global(.media) { aspect-ratio: 4 / 3 !important; } }
+
+  .stories { padding-block: var(--section-y); }
+  .stories__head { margin-bottom: var(--space-12); }
+  .stories__head h2 { margin: 0; }
+  .grid { display: grid; gap: 22px; }
+  @media (min-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .scard { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius-lg); padding: 9px; transition: box-shadow .25s ease; }
+  .scard:hover { box-shadow: var(--shadow-card); }
+  .thumb { position: relative; }
+  .thumb a { display: block; }
+  .thumb :global(.media) { border-radius: var(--radius); }
+  .chip { position: absolute; top: 16px; left: 16px; z-index: 1; padding: .5rem .9rem; border-radius: 999px; background: #fff; color: var(--color-ink); font-size: .75rem; font-weight: 500; letter-spacing: .08em; line-height: 1; text-transform: uppercase; }
+  .scard__body { padding: var(--space-6) 16px 0; }
+  .scard h3 { margin: 0 0 var(--space-3); font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.375rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+  .scard h3 a { color: inherit; text-decoration: none; }
+  .scard h3 a:hover { color: var(--color-brand); }
+  .scard p { margin: 0; color: var(--color-muted); }
+  .scard__more { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: var(--space-12) 16px 16px; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
+  .scard__more .circle { width: 40px; height: 40px; transition: transform .25s ease; }
+  .scard__more:hover .circle { transform: rotate(90deg); }
+</style>
