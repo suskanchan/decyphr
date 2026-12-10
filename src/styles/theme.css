@@ -52,3 +52,15 @@ h3, h4 { font-weight: 400; letter-spacing: -0.02em; }
 .circle--outline { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; }
 .bracket { font-size: var(--text-sm); color: var(--color-muted); letter-spacing: .04em; }
 .glass { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: var(--radius); }
+
+/* ---- Inner pages: shared patterns ---- */
+.section--surface { margin-inline: var(--panel-inset); border-radius: var(--radius-lg); background: var(--color-surface); }
+.page-hero .media { border-radius: var(--radius-lg); }
+.link-arrow { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; }
+.link-arrow::after { content: "+"; margin: 0; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-sage); color: var(--color-brand); font-size: 1.2rem; line-height: 1; transition: transform .25s ease; }
+.link-arrow:hover::after { transform: rotate(90deg); margin-left: 0; }
+.num { font-size: 2rem; font-weight: 300; color: #7fa9a4; letter-spacing: -0.03em; display: inline-block; margin-bottom: var(--space-2); }
+.card { padding: var(--space-8); }
+.tile, .role { border-radius: var(--radius); }
+input, select, textarea { border-radius: 16px; }
+.prose blockquote { border-left-color: #7fa9a4; }
