@@ -17,6 +17,7 @@ const metricsImg = img("metrics-bg.jpg");
 const serviceImgs = [img("service-1.jpg", "services-hero.jpg"), img("service-2.jpg", "meeting-room.jpg"), img("service-3.jpg", "about-2.jpg")];
 const caseImgs = [img("case-1.jpg"), img("case-2.jpg")];
 const aboutImgs = [img("about-1.jpg"), img("about-2.jpg"), img("about-3.jpg")];
+const aboutAlts = ["A developer working at a computer in a busy office", "Colleagues planning at a whiteboard during a workshop", "A hand pointing at a product roadmap on a whiteboard"];
 const quoteImgs = [img("testimonial-1.jpg"), img("testimonial-2.jpg")];
 const bgStyle = (u?: string) => (u ? `--bg:url(${u})` : undefined);
 
@@ -93,7 +94,7 @@ const faqs = [
           <Button href="/about" variant="secondary">Get to Know Stravelle</Button>
         </div>
       </div>
-      <div class="about__row">{aboutImgs.map((s) => <Media ratio="4 / 3" src={s} alt="" />)}</div>
+      <div class="about__row">{aboutImgs.map((s, i) => <Media ratio="4 / 3" src={s} alt={aboutAlts[i]} />)}</div>
     </div>
   </section>
 

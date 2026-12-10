@@ -1,65 +1,84 @@
 ---
+import fs from "node:fs";
 import { site } from "../data/site";
+import Icon from "./Icon.astro";
 const year = new Date().getFullYear();
+const bg = ["footer-bg.jpg"].map((n) => `/images/${n}`).find((p) => fs.existsSync(`./public${p}`));
+const social: Record<string, string> = {
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 015 0v3"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+};
 ---
-<footer class="site-footer">
-  <div class="container grid-footer">
-    <div>
-      <a class="brand" href="/">{site.name}</a>
-      <p class="tag">{site.tagline}</p>
-      <ul class="social">
-        {site.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
-      </ul>
+<footer class="site-footer" style={bg ? `--bg:url(${bg})` : undefined}>
+  <div class="fcard">
+    <div class="grid-footer">
+      <div>
+        <a class="brand" href="/"><Icon name="asterisk" size={22} /> {site.name}</a>
+        <p class="tag">{site.tagline}</p>
+        <ul class="social">
+          {site.social.map((s) => (
+            <li><a class="soc" href={s.href} rel="noopener" target="_blank" aria-label={s.label}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={social[s.label.toLowerCase()] ?? ""} />
+            </a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">Company</h2>
+        <ul>{site.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="label">Get in touch</h2>
+        <address>
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
+          <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>{site.contact.phone}</a><br />
+          {site.contact.address}<br />
+          {site.contact.hours}
+        </address>
+      </div>
+      <div>
+        <h2 class="label">Stravelle Insights</h2>
+        <p>Occasional notes on strategy, finance and operations.</p>
+        <form class="news" action={site.form.endpoint} method="post">
+          <input type="hidden" name="access_key" value={site.form.accessKey} />
+          <input type="hidden" name="redirect" value={site.form.thanksUrl} />
+          <input type="hidden" name="from_name" value={site.name} />
+          <input type="hidden" name="subject" value="New newsletter signup" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <label class="sr-only" for="footer-email">Email address</label>
+          <input id="footer-email" type="email" name="email" placeholder="Your email" required />
+          <button type="submit" class="subscribe"><span>Subscribe</span><span class="ic" aria-hidden="true"><Icon name="plus" size={16} /></span></button>
+        </form>
+      </div>
     </div>
-    <div>
-      <h2>Company</h2>
-      <ul>{site.company.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-    </div>
-    <div>
-      <h2>Get in touch</h2>
-      <address>
-        <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a><br />
-        <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}>{site.contact.phone}</a><br />
-        {site.contact.address}<br />
-        {site.contact.hours}
-      </address>
-    </div>
-    <div>
-      <h2>Stravelle Insights</h2>
-      <p>Occasional notes on strategy, finance and operations.</p>
-      <form class="news" action={site.form.endpoint} method="post">
-        <input type="hidden" name="access_key" value={site.form.accessKey} />
-        <input type="hidden" name="redirect" value={site.form.thanksUrl} />
-        <input type="hidden" name="from_name" value={site.name} />
-        <input type="hidden" name="subject" value="New newsletter signup" />
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
-        <label class="sr-only" for="footer-email">Email address</label>
-        <input id="footer-email" type="email" name="email" placeholder="Your email" required />
-        <button type="submit">Subscribe</button>
-      </form>
+    <div class="bottom">
+      <p>© {year} {site.copyright}. All rights reserved.</p>
+      <ul>{site.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </div>
   </div>
-  <div class="container bottom">
-    <p>© {year} {site.copyright}. All rights reserved.</p>
-    <ul>{site.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-  </div>
+  <p class="wordmark" aria-hidden="true">{site.name}</p>
 </footer>
 <style>
-  .site-footer { background: var(--color-dark); color: var(--color-on-dark-muted); padding-top: var(--space-16); font-size: var(--text-sm); }
+  .site-footer { margin-top: var(--space-4); padding: clamp(3rem, 2rem + 6vw, 7rem) 0 0; overflow: hidden; font-size: var(--text-sm); background: linear-gradient(180deg, #efd9d4 0%, #d9d2e2 50%, #b6c5dc 100%); }
+  .site-footer[style*="--bg"] { background: var(--bg) center / cover no-repeat; }
+  .fcard { width: min(100% - 2rem, 1320px); margin-inline: auto; background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); color: var(--color-ink-soft); }
   .grid-footer { display: grid; gap: var(--space-12); padding-bottom: var(--space-12); }
   @media (min-width: 720px) { .grid-footer { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .grid-footer { grid-template-columns: 1.3fr .8fr 1.4fr 1.4fr; } }
-  .brand { font-size: 1.4rem; font-weight: 700; color: var(--color-on-dark); text-decoration: none; letter-spacing: -0.03em; }
-  h2 { color: var(--color-on-dark); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .12em; margin-bottom: var(--space-4); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin-bottom: var(--space-2); }
-  a { text-decoration: none; } a:hover { color: #fff; text-decoration: underline; }
+  @media (min-width: 1000px) { .grid-footer { grid-template-columns: 1.3fr .8fr 1.4fr 1.5fr; } }
+  .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.35rem; font-weight: 500; color: var(--color-ink); text-decoration: none; letter-spacing: -0.03em; }
+  .label { font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: var(--space-4); }
+  ul { list-style: none; margin: 0; padding: 0; } li { margin-bottom: var(--space-2); }
+  a { text-decoration: none; color: inherit; } a:hover { color: var(--color-ink); text-decoration: underline; }
   address { font-style: normal; line-height: 1.8; }
-  .tag { margin-top: var(--space-4); max-width: 32ch; }
-  .social { display: flex; gap: var(--space-4); margin-top: var(--space-4); }
-  .news { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-  .news input { flex: 1 1 160px; padding: .75rem 1rem; border-radius: 999px; border: 1px solid var(--color-line-on-dark); background: transparent; color: #fff; font: inherit; }
-  .news button { padding: .75rem 1.25rem; border-radius: 999px; border: 0; background: var(--color-accent); color: var(--color-dark); font: inherit; font-weight: 600; cursor: pointer; }
-  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-6); border-top: 1px solid var(--color-line-on-dark); }
+  .tag { margin: var(--space-4) 0; max-width: 32ch; color: var(--color-muted); }
+  .social { display: flex; gap: var(--space-3); } .social li { margin: 0; }
+  .soc { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-sage); color: var(--color-brand); } .soc:hover { background: var(--color-brand); color: #fff; text-decoration: none; }
+  .news { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+  .news input[type="email"] { padding: .85rem 1.2rem; border-radius: 999px; border: 0; background: var(--color-bg); color: var(--color-ink); font: inherit; }
+  .subscribe { justify-self: start; display: inline-flex; align-items: center; gap: .9rem; min-height: 48px; padding: 0 .4rem 0 1.4rem; border: 0; border-radius: 999px; background: var(--color-ink); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+  .subscribe .ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--color-ink); }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-line); color: var(--color-muted); }
   .bottom p { margin: 0; } .bottom ul { display: flex; gap: var(--space-6); } .bottom li { margin: 0; }
+  .wordmark { margin: clamp(1.5rem, 1rem + 3vw, 3.5rem) 0 0; text-align: center; font-size: clamp(5rem, 2rem + 19vw, 15.5rem); font-weight: 300; letter-spacing: -0.05em; line-height: .78; color: rgba(255,255,255,.95); white-space: nowrap; user-select: none; transform: translateY(18%); }
 </style>
