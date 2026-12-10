@@ -14,15 +14,24 @@ if (!reduce && "IntersectionObserver" in window) {
   const targets: HTMLElement[] = [];
   document.querySelectorAll<HTMLElement>(selectors).forEach((el) => {
     if (el.parentElement?.closest(".reveal")) return; // avoid nested double-animation
-    const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
-    const i = Math.max(0, sibs.indexOf(el));
-    el.style.setProperty("--d", `${Math.min(i, 5) * 90}ms`);
     el.classList.add("reveal");
     targets.push(el);
   });
+  // Stagger only the elements that enter together, in reading order.
   const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    (entries) => {
+      let k = 0;
+      entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+        .forEach((e) => {
+          const el = e.target as HTMLElement;
+          el.style.setProperty("--d", `${Math.min(k++, 5) * 80}ms`);
+          el.classList.add("in");
+          io.unobserve(el);
+        });
+    },
+    { threshold: 0, rootMargin: "0px 0px -10% 0px" },
   );
   targets.forEach((t) => io.observe(t));
 } else {
