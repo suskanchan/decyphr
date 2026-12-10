@@ -2,6 +2,8 @@
 title: "Choosing what not to do: a simple focus test"
 description: "Strategy is defined as much by what you decline as by what you pursue. A short test for deciding where to focus."
 pubDate: 2026-11-18
+featuredImage: "/images/article-1.jpg"
+featuredImageAlt: "A desk with strategy notes and a notebook"
 category: "Strategy"
 tags: ["focus", "prioritisation"]
 featured: true

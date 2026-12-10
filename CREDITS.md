@@ -28,6 +28,14 @@ When you add real images:
 | meeting-room.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 | careers.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 | case-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| faq.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| case-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| case-3.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| testimonial-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| testimonial-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| article-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| article-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| article-3.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 
 ## Fonts
 Inter (variable, latin subset), SIL Open Font License 1.1, self-hosted at `public/fonts/inter-var.woff2`. Falls back to the system font stack. No external font services are used.

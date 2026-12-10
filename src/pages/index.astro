@@ -139,10 +139,10 @@ const faqs = [
     <div class="container">
       <SectionHeading eyebrow="Client voices" title="Trusted by leaders who value clarity." />
       <div class="grid grid--2">
-        {quotes.map((q) => (
+        {quotes.map((q, i) => (
           <figure class="card quote">
             <blockquote>“{q.quote}”</blockquote>
-            <figcaption><span class="avatar" aria-hidden="true">{q.name[0]}</span><span><strong>{q.name}</strong><br />{q.role}</span></figcaption>
+            <figcaption><img src={`/images/testimonial-${i + 1}.jpg`} alt="" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none" /><span><strong>{q.name}</strong><br />{q.role}</span></figcaption>
           </figure>
         ))}
       </div>
@@ -157,7 +157,7 @@ const faqs = [
         <FAQ items={faqs} />
         <p class="spaced"><Button href="/contact" variant="secondary">Contact Our Team</Button></p>
       </div>
-      <Media ratio="3 / 2" src="/images/cta.jpg" alt="City skyline in the morning light" />
+      <Media ratio="3 / 2" src="/images/faq.jpg" alt="A professional working on a laptop" />
     </div>
   </section>
 

@@ -2,6 +2,8 @@
 title: "Why operational clarity matters as you scale"
 description: "Roles, workflows and rhythms that keep a growing team effective."
 pubDate: 2026-10-21
+featuredImage: "/images/article-3.jpg"
+featuredImageAlt: "A workflow diagram sketched on paper"
 category: "Operations"
 tags: ["scaling", "process"]
 sample: true

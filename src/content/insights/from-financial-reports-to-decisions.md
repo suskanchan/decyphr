@@ -2,6 +2,8 @@
 title: "From financial reports to better decisions"
 description: "How to make management reporting useful to the people who actually run the business."
 pubDate: 2026-11-04
+featuredImage: "/images/article-2.jpg"
+featuredImageAlt: "Financial charts on a laptop screen"
 category: "Finance"
 tags: ["reporting", "planning"]
 sample: true
