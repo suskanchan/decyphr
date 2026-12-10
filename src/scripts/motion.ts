@@ -7,7 +7,7 @@ const selectors = [
   ".head", ".heading", ".grid > *", ".split > *", ".about__top > *", ".about__row > *",
   ".metrics__head > *", ".why__in > *", ".why__grid > *", ".ind > *", ".ind__grid > *",
   ".faqs > *", ".roles > *", ".steps > li", ".results > li", ".points > li", ".ticks li",
-  ".layout > *", ".cta .inner > *", ".logos", ".glyphs", ".trust .container > *",
+  ".layout > *", ".cta .inner > *", ".logos", ".glyphs", "[data-reveal]", ".trust .container > *",
 ].join(",");
 
 if (!reduce && "IntersectionObserver" in window) {

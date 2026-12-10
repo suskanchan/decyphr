@@ -30,7 +30,7 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href 
 </script>
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; background: rgba(244,243,239,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .inner { width: min(100% - 3rem, var(--container)); margin-inline: auto; min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+  .inner { width: 100%; padding-inline: clamp(1.25rem, 3vw, 2.5rem); min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
   .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.03em; color: var(--color-ink); text-decoration: none; }
   .nav { display: none; }
   .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-8); }
