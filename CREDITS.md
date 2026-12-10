@@ -13,7 +13,17 @@ When you add real images:
 
 | File | Author | Source URL | Licence |
 | ---- | ------ | ---------- | ------- |
-|      |        |            |         |
+| hero.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| about-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| about-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| about-3.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| about-4.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| about-hero.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| story.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| team-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| team-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| team-3.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| cta.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 
 ## Fonts
 Inter (variable, latin subset), SIL Open Font License 1.1, self-hosted at `public/fonts/inter-var.woff2`. Falls back to the system font stack. No external font services are used.

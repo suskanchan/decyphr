@@ -20,11 +20,11 @@ const team = [
 ];
 ---
 <BaseLayout title="About" description="Learn how Stravelle helps leadership teams make clearer decisions and turn them into lasting progress.">
-  <PageHero eyebrow="Who we are" title="Better business decisions begin with a clearer perspective." intro="We give leadership teams the perspective, structure and support they need to decide with confidence and move important work forward." />
+  <PageHero eyebrow="Who we are" title="Better business decisions begin with a clearer perspective." intro="We give leadership teams the perspective, structure and support they need to decide with confidence and move important work forward." ratio="16 / 9" image="/images/about-hero.jpg" imageAlt="A team gathered around a conference table" />
 
   <section class="section section--surface">
     <div class="container split">
-      <Media ratio="16 / 9" />
+      <Media ratio="16 / 9" src="/images/story.jpg" alt="Two colleagues reviewing documents together" />
       <div>
         <span class="eyebrow">Our story</span>
         <h2 class="t3">Every business reaches a point where yesterday's answers stop working.</h2>
@@ -51,9 +51,9 @@ const team = [
     <div class="container">
       <SectionHeading eyebrow="Leadership" title="The people guiding your progress." intro="Experienced advisors across strategy, finance and operations." />
       <div class="grid grid--3">
-        {team.map((t) => (
+        {team.map((t, i) => (
           <article>
-            <Media ratio="4 / 5" alt={`Photo placeholder for ${t.name}`} />
+            <Media ratio="4 / 5" src={`/images/team-${i + 1}.jpg`} alt={`Portrait of ${t.name}`} />
             <h3 class="name t4">{t.name}</h3><p class="role">{t.role}</p><p>{t.bio}</p>
           </article>
         ))}
@@ -70,7 +70,7 @@ const team = [
         <p>We are always interested in curious, collaborative people with fresh ideas.</p>
         <Button href="/careers" variant="secondary">Explore Careers</Button>
       </div>
-      <Media ratio="3 / 2" />
+      <Media ratio="3 / 2" src="/images/about-2.jpg" alt="Colleagues collaborating at a whiteboard" />
     </div>
   </section>
 
