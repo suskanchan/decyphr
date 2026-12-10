@@ -24,6 +24,10 @@ When you add real images:
 | team-2.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 | team-3.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 | cta.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| services-hero.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| meeting-room.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| careers.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
+| case-1.jpg | Unsplash contributor | https://unsplash.com | Unsplash License |
 
 ## Fonts
 Inter (variable, latin subset), SIL Open Font License 1.1, self-hosted at `public/fonts/inter-var.woff2`. Falls back to the system font stack. No external font services are used.

@@ -5,6 +5,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import Media from "../components/Media.astro";
 import CTA from "../components/CTA.astro";
 import { caseStudies } from "../data/caseStudies";
+const caseImages = ["/images/case-1.jpg"];
 ---
 <BaseLayout title="Case Studies" description="Illustrative client stories showing how clear thinking and committed execution create change.">
   <PageHero eyebrow="Our work" title="Progress is the proof. Explore what focused thinking can make possible." intro="These stories are illustrative. They show how a clear problem definition, a practical plan and committed execution create change." />
@@ -12,9 +13,9 @@ import { caseStudies } from "../data/caseStudies";
     <div class="container">
       <SectionHeading eyebrow="Featured case studies" title="Selected client stories." />
       <div class="grid grid--3">
-        {caseStudies.map((c) => (
+        {caseStudies.map((c, i) => (
           <article class="card">
-            <Media ratio="3 / 2" />
+            <Media ratio="3 / 2" src={caseImages[i]} alt={`Illustration for ${c.client}`} />
             <span class="eyebrow tag">{c.tags}</span>
             <h3 class="t4">{c.client}</h3><p>{c.summary}</p>
             <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
