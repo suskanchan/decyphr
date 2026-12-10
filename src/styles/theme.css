@@ -1,0 +1,54 @@
+/* Design layer: warm off-white page, rounded panels, light type, pill UI.
+   Loaded after global.css so it overrides tokens and base styles. */
+:root {
+  --color-bg: #f4f3ef;
+  --color-surface: #ebe9e3;
+  --color-surface-2: #e3e1da;
+  --color-ink: #1e2422;
+  --color-ink-soft: #454b48;
+  --color-muted: #6b706d;
+  --color-line: #dcdad2;
+  --color-brand: #2e5a57;
+  --color-brand-dark: #244846;
+  --color-sage: #dce6e3;
+  --color-dark: #1e2422;
+  --color-dark-2: #262c2a;
+  --radius: 24px;
+  --radius-lg: 32px;
+  --panel-inset: 16px;
+  --container: 1240px;
+  --header-h: 80px;
+  --text-h1: clamp(2.5rem, 1rem + 4.2vw, 4.5rem);
+  --text-h2: clamp(1.9rem, 1.1rem + 2.6vw, 3.25rem);
+  --section-y: clamp(4.5rem, 3.5rem + 4vw, 7.5rem);
+}
+body { background: var(--color-bg); }
+h1, h2 { font-weight: 300; }
+h1 { letter-spacing: -0.035em; line-height: 1.03; }
+h2 { letter-spacing: -0.03em; line-height: 1.08; }
+h3, h4 { font-weight: 400; letter-spacing: -0.02em; }
+.t3 { font-size: var(--text-h3); }
+.t4 { font-size: var(--text-h4); }
+.light { font-weight: 300; }
+.lead { color: var(--color-muted); }
+.container { width: min(100% - 3rem, var(--container)); }
+
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .85rem; margin-bottom: var(--space-6); border: 1px solid var(--color-line); border-radius: 999px; background: rgba(255,255,255,.55); font-size: .6875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-soft); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.section--dark .eyebrow, .panel .eyebrow { color: #fff; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+
+.card { background: #fff; border: 0; border-radius: var(--radius); }
+.media { border-radius: var(--radius); }
+.section--dark { margin-inline: var(--panel-inset); border-radius: var(--radius-lg); background: var(--color-dark); }
+
+.panel { position: relative; margin-inline: var(--panel-inset); border-radius: var(--radius-lg); overflow: hidden; isolation: isolate; color: #fff; background: linear-gradient(135deg, #3a5c56, #1e2422); }
+.panel[style*="--bg"] { background-image: linear-gradient(rgba(20,28,26,.4), rgba(20,28,26,.72)), var(--bg); background-size: cover; background-position: center; }
+.panel--ink { background: var(--color-dark); }
+.panel h1, .panel h2, .panel h3, .panel h4 { color: #fff; }
+.panel p { color: rgba(255,255,255,.78); }
+.panel__in { width: min(100% - 3rem, var(--container)); margin-inline: auto; padding-block: var(--section-y); }
+
+.circle { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-sage); color: var(--color-brand); }
+.circle--outline { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; }
+.bracket { font-size: var(--text-sm); color: var(--color-muted); letter-spacing: .04em; }
+.glass { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: var(--radius); }

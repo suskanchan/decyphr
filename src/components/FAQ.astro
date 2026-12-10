@@ -1,21 +1,24 @@
 ---
-interface Props { items: { q: string; a: string }[]; }
-const { items } = Astro.props;
+import Icon from "./Icon.astro";
+interface Props { items: { q: string; a: string }[]; variant?: "lines" | "cards"; }
+const { items, variant = "lines" } = Astro.props;
 ---
-<div class="faq">
+<div class:list={["faq", `faq--${variant}`]}>
   {items.map((it) => (
     <details>
-      <summary>{it.q}</summary>
+      <summary><span>{it.q}</span><span class="toggle" aria-hidden="true"><Icon name="plus" size={16} /></span></summary>
       <p>{it.a}</p>
     </details>
   ))}
 </div>
 <style>
-  .faq { border-top: 1px solid var(--color-line); }
-  details { border-bottom: 1px solid var(--color-line); padding: var(--space-4) 0; }
-  summary { cursor: pointer; font-weight: 600; color: var(--color-ink); list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
+  summary { cursor: pointer; font-weight: 500; color: var(--color-ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--color-brand); transition: transform .2s ease; }
-  details[open] summary::after { transform: rotate(45deg); }
+  .toggle { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--color-sage); color: var(--color-brand); transition: transform .2s ease; }
+  details[open] .toggle { transform: rotate(45deg); }
   details p { margin: var(--space-3) 0 0; color: var(--color-muted); }
+  .faq--lines { border-top: 1px solid var(--color-line); }
+  .faq--lines details { border-bottom: 1px solid var(--color-line); padding: var(--space-4) 0; }
+  .faq--cards { display: grid; gap: var(--space-3); }
+  .faq--cards details { background: #fff; border-radius: 20px; padding: var(--space-4) var(--space-6); }
 </style>

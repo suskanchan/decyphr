@@ -1,14 +1,35 @@
 ---
+import fs from "node:fs";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SectionHeading from "../components/SectionHeading.astro";
 import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
 import Media from "../components/Media.astro";
-import Steps from "../components/Steps.astro";
 import FAQ from "../components/FAQ.astro";
 import CTA from "../components/CTA.astro";
 import { services } from "../data/services";
 import { caseStudies } from "../data/caseStudies";
 
+// Use a photo if it exists in public/images, otherwise fall back (build-time).
+const has = (n: string) => fs.existsSync(`./public/images/${n}`);
+const img = (...names: string[]) => { const n = names.find(has); return n ? `/images/${n}` : undefined; };
+const heroImg = img("hero-wide.jpg", "hero.jpg");
+const metricsImg = img("metrics-bg.jpg");
+const serviceImgs = [img("service-1.jpg", "services-hero.jpg"), img("service-2.jpg", "meeting-room.jpg"), img("service-3.jpg", "about-2.jpg")];
+const caseImgs = [img("case-1.jpg"), img("case-2.jpg")];
+const aboutImgs = [img("about-1.jpg"), img("about-2.jpg"), img("about-3.jpg")];
+const quoteImgs = [img("testimonial-1.jpg"), img("testimonial-2.jpg")];
+const bgStyle = (u?: string) => (u ? `--bg:url(${u})` : undefined);
+
+const glyphs = [
+  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/></svg>',
+  '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="5"/></svg>',
+  '<svg viewBox="0 0 32 32"><polygon points="16,4 28,27 4,27"/></svg>',
+  '<svg viewBox="0 0 32 32"><polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5"/></svg>',
+  '<svg viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16"/></svg>',
+  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/></svg>',
+  '<svg viewBox="0 0 32 32"><rect x="4" y="6" width="6" height="20" rx="2"/><rect x="13" y="10" width="6" height="16" rx="2"/><rect x="22" y="3" width="6" height="23" rx="2"/></svg>',
+  '<svg viewBox="0 0 32 32"><path d="M13 4h6v9h9v6h-9v9h-6v-9H4v-6h9z"/></svg>',
+];
 const metrics = [
   { value: "12+", label: "years of combined advisory experience" },
   { value: "85+", label: "focused engagements supported" },
@@ -16,10 +37,10 @@ const metrics = [
   { value: "92%", label: "of surveyed clients would recommend us" },
 ];
 const why = [
-  { title: "Perspective that sees the bigger picture", text: "We connect strategy, finance and operations so decisions reinforce each other." },
-  { title: "Advice built around your business", text: "Recommendations fit your people, resources and constraints, not a template." },
-  { title: "A plan that goes beyond the slide deck", text: "Clear owners, sequencing and measures so work actually moves." },
-  { title: "Progress with purpose", text: "We keep outcomes visible and adjust as you learn." },
+  { icon: "compass", title: "Perspective that sees the bigger picture", text: "We connect strategy, finance and operations so decisions reinforce each other." },
+  { icon: "target", title: "Advice built around your business", text: "Recommendations fit your people, resources and constraints, not a template." },
+  { icon: "route", title: "A plan that goes beyond the slide deck", text: "Clear owners, sequencing and measures so work actually moves." },
+  { icon: "trend", title: "Progress with purpose", text: "We keep outcomes visible and adjust as you learn." },
 ];
 const approach = [
   { title: "Listen & understand", text: "Start with your goals, context and constraints." },
@@ -27,7 +48,10 @@ const approach = [
   { title: "Plan & prioritise", text: "Turn choices into a sequenced, resourced plan." },
   { title: "Execute & improve", text: "Support delivery and review progress together." },
 ];
-const industries = ["Professional Services", "Technology & SaaS", "Consumer & Retail", "Healthcare & Wellness", "Manufacturing & Distribution", "Financial & Business Services"];
+const industries = [
+  { icon: "briefcase", label: "Professional Services" }, { icon: "chip", label: "Technology & SaaS" }, { icon: "bag", label: "Consumer & Retail" },
+  { icon: "heart", label: "Healthcare & Wellness" }, { icon: "factory", label: "Manufacturing & Distribution" }, { icon: "coins", label: "Financial & Business Services" },
+];
 const quotes = [
   { quote: "They helped us see the few decisions that mattered and left us with a plan the whole team believed in.", name: "Samira Patel", role: "CEO, Brightwater Labs" },
   { quote: "Practical, structured and honest. The recommendations were ones we could start acting on the next week.", name: "Tom Whitaker", role: "Managing Director, Cedar & Co" },
@@ -41,108 +65,134 @@ const faqs = [
 ];
 ---
 <BaseLayout>
-  <section class="hero section">
-    <div class="container split">
-      <div>
-        <span class="eyebrow">Business growth strategy</span>
-        <h1>Make your next move your strongest one.</h1>
-        <p class="lead">We give leadership teams the perspective, structure and support to decide with confidence and follow through.</p>
-        <div class="actions"><Button href="/contact">Book a Consultation</Button><Button href="/services" variant="secondary">Explore Our Services</Button></div>
-        <p class="hero__stat"><strong>92%</strong> of surveyed clients would recommend our team</p>
-      </div>
-      <Media ratio="1 / 1" src="/images/hero.jpg" alt="A leadership team discussing priorities in a modern office" />
+  <section class="hero panel" style={bgStyle(heroImg)}>
+    <div class="panel__in hero__in">
+      <span class="eyebrow">Business growth strategy</span>
+      <h1>Make your next move your strongest one.</h1>
+      <p class="hero__lead">We give leadership teams the perspective, structure and support to decide with confidence and follow through.</p>
+      <div class="actions"><Button href="/contact" variant="light">Book a Consultation</Button><Button href="/services" variant="glass">Explore Our Services</Button></div>
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section trust">
+    <div class="container center">
+      <h2 class="t3 light">A trusted partner for teams building what's next.</h2>
+      <p class="lead">We work with founders, executives and leadership teams through change, growth and performance challenges.</p>
+      <p class="label">Trusted by forward-thinking teams</p>
+      <ul class="glyphs" aria-hidden="true">{glyphs.map((g) => <li set:html={g} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section about">
     <div class="container">
-      <SectionHeading eyebrow="Trusted by forward-thinking teams" title="A trusted partner for teams building what's next." intro="We work with founders, executives and leadership teams through change, growth and performance challenges." />
-      <p class="logos">Aldermoor Software · Fieldstone Supply · Larkspur Goods · Brightwater Labs · Cedar &amp; Co</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container split">
-      <div>
-        <SectionHeading eyebrow="About Stravelle" title="Good strategy creates direction. Great execution creates momentum." intro="Consistent decisions, backed by focus, people and systems, are what drive lasting growth." />
-        <Button href="/about" variant="secondary">Get to Know Stravelle</Button>
+      <div class="about__top">
+        <div><span class="eyebrow">About Stravelle</span></div>
+        <div>
+          <h2 class="t3 light">Good strategy creates direction. Great execution creates momentum.</h2>
+          <p class="lead">Consistent decisions, backed by focus, people and systems, are what drive lasting growth. We partner with leadership teams to connect long-term ambition with the practical steps that make progress real.</p>
+          <Button href="/about" variant="secondary">Get to Know Stravelle</Button>
+        </div>
       </div>
-      <div class="gallery"><Media ratio="3 / 4" src="/images/about-1.jpg" alt="Bright, modern office interior" /><Media ratio="4 / 3" src="/images/about-2.jpg" alt="Colleagues planning at a whiteboard" /><Media ratio="1 / 1" src="/images/about-3.jpg" alt="Glass building architecture" /><Media ratio="3 / 4" src="/images/about-4.jpg" alt="Notebook and laptop on a desk" /></div>
+      <div class="about__row">{aboutImgs.map((s) => <Media ratio="4 / 3" src={s} alt="" />)}</div>
     </div>
   </section>
 
-  <section class="section section--dark">
-    <div class="container">
-      <SectionHeading eyebrow="Key metrics" title="Progress you can measure, built on experience." />
+  <section class="metrics panel" style={bgStyle(metricsImg)}>
+    <div class="panel__in">
+      <div class="metrics__head">
+        <div><span class="eyebrow">Key metrics</span><h2>Progress you can measure, built on experience.</h2></div>
+        <p>A record of focused engagements, diverse markets and long-term client relationships.</p>
+      </div>
       <div class="grid grid--4">
-        {metrics.map((m) => <div class="metric"><strong>{m.value}</strong><span>{m.label}</span></div>)}
+        {metrics.map((m) => <div class="glass metric"><strong>{m.value}</strong><span>{m.label}</span></div>)}
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="What we do" title="The right expertise for your next stage of growth." />
+      <div class="head head--split">
+        <div><span class="eyebrow">What we do</span><h2>The right expertise for your next stage of growth.</h2></div>
+        <p class="lead">Strategic, financial and operational support designed to reinforce each other.</p>
+      </div>
       <div class="grid grid--3">
         {services.map((s, i) => (
-          <article class="card">
-            <span class="num">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="t4">{s.title}</h3><p>{s.summary}</p>
-            <a class="link-arrow" href={`/services/${s.slug}`}>Explore</a>
+          <article class="svc">
+            <Media ratio="4 / 3" src={serviceImgs[i]} alt="" />
+            <div class="svc__body"><span class="bracket">[ {String(i + 1).padStart(2, "0")} ]</span><h3 class="t4">{s.title}</h3><p>{s.summary}</p></div>
+            <a class="svc__link" href={`/services/${s.slug}`}><span>Explore {s.title}</span><span class="circle"><Icon name="plus" size={16} /></span></a>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section--surface">
-    <div class="container">
-      <SectionHeading eyebrow="Why Stravelle" title="Clear thinking. Practical action. Progress you can measure." />
-      <div class="grid grid--2">
-        {why.map((w) => <div class="card"><h3 class="t4">{w.title}</h3><p>{w.text}</p></div>)}
+  <section class="why panel panel--ink">
+    <div class="panel__in why__in">
+      <div>
+        <span class="eyebrow">Why Stravelle</span>
+        <h2>Clear thinking. Practical action. Progress you can measure.</h2>
+        <p>We combine perspective with practical delivery, so strategy turns into work your teams can carry out.</p>
+        <Button href="/contact" variant="light">Book a Consultation</Button>
       </div>
-      <p class="spaced"><Button href="/contact">Book a Consultation</Button></p>
+      <div class="why__grid">
+        {why.map((w) => (
+          <div class="why__card"><span class="circle circle--outline"><Icon name={w.icon} size={20} /></span><div><h3 class="t4">{w.title}</h3><p>{w.text}</p></div></div>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Our approach" title="A focused process from first question to forward motion." />
-      <Steps items={approach} />
+      <div class="head head--center"><span class="eyebrow">Our approach</span><h2>A focused process from first question to forward motion.</h2><p class="lead">Four steps that keep the work clear, practical and moving.</p></div>
+      <div class="grid grid--4">
+        {approach.map((a, i) => (
+          <div class="step"><div><span class="step__num">{String(i + 1).padStart(2, "0")}</span><hr /></div><div><h3 class="t4">{a.title}</h3><p>{a.text}</p></div></div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section section--surface">
-    <div class="container">
-      <SectionHeading eyebrow="Industries" title="Adaptable across sectors." />
-      <div class="grid grid--3">{industries.map((i) => <div class="tile">{i}</div>)}</div>
+  <section class="section">
+    <div class="container ind">
+      <div class="head"><span class="eyebrow">Industries we support</span><h2>Adaptable across sectors.</h2><p class="lead">Our approach carries across industries because it starts with your context.</p></div>
+      <div class="ind__grid">
+        {industries.map((i) => <div class="tile"><span class="circle"><Icon name={i.icon} size={20} /></span><span>{i.label}</span></div>)}
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Case studies" title="Real challenges. Thoughtful solutions. Meaningful progress." />
+      <div class="head head--split">
+        <div><span class="eyebrow">Featured case studies</span><h2>Real challenges. Thoughtful solutions. Meaningful progress.</h2></div>
+        <Button href="/case-studies" variant="secondary">View All Case Studies</Button>
+      </div>
       <div class="grid grid--2">
-        {caseStudies.slice(0, 2).map((c) => (
-          <article class="card">
-            <span class="eyebrow">{c.tags}</span>
-            <h3 class="t4">{c.title}</h3><p>{c.summary}</p>
-            <a class="link-arrow" href={`/case-studies/${c.slug}`}>Read case study</a>
+        {caseStudies.slice(0, 2).map((c, i) => (
+          <article class="case">
+            <div class="case__img"><Media ratio="3 / 2" src={caseImgs[i]} alt="" /><span class="chip">{c.tags}</span></div>
+            <div class="case__body"><h3 class="t3 light">{c.title}</h3><p>{c.summary}</p>
+              <a class="svc__link" href={`/case-studies/${c.slug}`}><span>Read Case Study</span><span class="circle"><Icon name="plus" size={16} /></span></a></div>
           </article>
         ))}
       </div>
-      <p class="spaced"><Button href="/case-studies" variant="secondary">View All Case Studies</Button></p>
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section">
     <div class="container">
-      <SectionHeading eyebrow="Client voices" title="Trusted by leaders who value clarity." />
+      <div class="head head--center"><span class="eyebrow">Client voices</span><h2>Trusted by leaders who value clarity.</h2></div>
       <div class="grid grid--2">
         {quotes.map((q, i) => (
-          <figure class="card quote">
-            <blockquote>“{q.quote}”</blockquote>
-            <figcaption><img src={`/images/testimonial-${i + 1}.jpg`} alt="" width="56" height="56" loading="lazy" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none" /><span><strong>{q.name}</strong><br />{q.role}</span></figcaption>
+          <figure class="quote">
+            <span class="quote__mark" aria-hidden="true">“</span>
+            <blockquote>{q.quote}</blockquote>
+            <figcaption>
+              {quoteImgs[i] ? <img src={quoteImgs[i]} alt="" width="48" height="48" loading="lazy" /> : <span class="avatar" aria-hidden="true">{q.name[0]}</span>}
+              <span><strong>{q.name}</strong><br />{q.role}</span>
+            </figcaption>
           </figure>
         ))}
       </div>
@@ -151,13 +201,9 @@ const faqs = [
   </section>
 
   <section class="section">
-    <div class="container split">
-      <div>
-        <SectionHeading eyebrow="FAQ" title="Questions leaders often ask us." intro="Can't find what you need? Our team is happy to help." />
-        <FAQ items={faqs} />
-        <p class="spaced"><Button href="/contact" variant="secondary">Contact Our Team</Button></p>
-      </div>
-      <Media ratio="3 / 2" src="/images/faq.jpg" alt="A professional working on a laptop" />
+    <div class="container faqs">
+      <div class="head"><span class="eyebrow">FAQ</span><h2>Questions leaders often ask us.</h2><p class="lead">Can't find what you're looking for? Our team is happy to help.</p><Button href="/contact" variant="secondary">Contact Our Team</Button></div>
+      <FAQ items={faqs} variant="cards" />
     </div>
   </section>
 
@@ -165,17 +211,57 @@ const faqs = [
 </BaseLayout>
 
 <style>
-  .hero { padding-top: clamp(3.5rem, 2.5rem + 5vw, 7rem); }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-8); }
-  .hero__stat { margin-top: var(--space-12); color: var(--color-muted); }
-  .hero__stat strong { color: var(--color-ink); font-size: 1.6rem; margin-right: .4rem; }
-  .logos { color: var(--color-muted); font-weight: 600; letter-spacing: .02em; }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: start; }
-  .metric strong { display: block; font-size: clamp(2.4rem, 2rem + 2vw, 3.6rem); font-weight: 500; color: var(--color-on-dark); letter-spacing: -0.04em; }
-  .metric span { color: var(--color-on-dark-muted); }
-  .tile { border: 1px solid var(--color-line); background: #fff; border-radius: var(--radius); padding: var(--space-8) var(--space-6); font-weight: 600; color: var(--color-ink); }
-  .quote { margin: 0; } .quote blockquote { margin: 0 0 var(--space-6); font-size: var(--text-lg); color: var(--color-ink); }
-  .quote figcaption { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); }
-  .avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-brand); color: #fff; font-weight: 700; }
-  .spaced { margin-top: var(--space-8); } .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
+  .hero { margin-top: 0; min-height: clamp(560px, 84vh, 820px); display: grid; align-items: end; }
+  .hero__in { padding-block: var(--space-16) clamp(2.5rem, 2rem + 3vw, 4.5rem); max-width: var(--container); }
+  .hero h1 { max-width: 14ch; margin-bottom: var(--space-6); }
+  .hero__lead { max-width: 44ch; font-size: 1.125rem; margin-bottom: var(--space-8); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .center { text-align: center; } .center .lead { max-width: 48ch; margin-inline: auto; }
+  .trust h2 { max-width: 22ch; margin-inline: auto; }
+  .label { margin: var(--space-12) 0 var(--space-6); font-size: .6875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
+  .glyphs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8) var(--space-12); color: #9a9e9b; }
+  .glyphs :global(svg) { width: 30px; height: 30px; fill: currentColor; display: block; }
+  .about__top { display: grid; gap: var(--space-8); margin-bottom: var(--space-12); }
+  @media (min-width: 900px) { .about__top { grid-template-columns: 1fr 2fr; } .about__top > div:last-child { max-width: 60ch; } }
+  .about__top .lead { margin-block: var(--space-4) var(--space-8); }
+  .about__row { display: grid; gap: var(--space-4); } @media (min-width: 720px) { .about__row { grid-template-columns: repeat(3, 1fr); } }
+  .metrics__head { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); align-items: end; }
+  @media (min-width: 900px) { .metrics__head { grid-template-columns: 1.4fr 1fr; } }
+  .metric { padding: var(--space-8); min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; }
+  .metric strong { font-size: clamp(2.8rem, 2rem + 3vw, 4.5rem); font-weight: 300; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+  .metric span { color: rgba(255,255,255,.75); font-size: var(--text-sm); }
+  .head { margin-bottom: var(--space-12); max-width: 760px; }
+  .head--split { display: grid; gap: var(--space-6); max-width: none; align-items: end; }
+  @media (min-width: 900px) { .head--split { grid-template-columns: 1.4fr 1fr; } .head--split > :last-child { justify-self: end; } }
+  .head--center { margin-inline: auto; text-align: center; } .head--center .lead { margin-inline: auto; }
+  .svc { background: #fff; border-radius: var(--radius); padding: 8px; display: flex; flex-direction: column; }
+  .svc :global(.media) { border-radius: 18px; }
+  .svc__body { padding: var(--space-6) var(--space-6) var(--space-4); flex: 1; } .svc__body h3 { margin: var(--space-3) 0; } .svc__body p { color: var(--color-muted); margin: 0; }
+  .svc__link { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6); text-decoration: none; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; }
+  .why__in { display: grid; gap: var(--space-12); align-items: center; } @media (min-width: 960px) { .why__in { grid-template-columns: 1fr 1.2fr; gap: var(--space-16); } }
+  .why__in h2 { margin-bottom: var(--space-4); } .why__in p { margin-bottom: var(--space-8); }
+  .why__grid { display: grid; gap: var(--space-4); } @media (min-width: 640px) { .why__grid { grid-template-columns: 1fr 1fr; } .why__card:nth-child(even) { margin-top: var(--space-12); } }
+  .why__card { background: var(--color-dark-2); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: var(--space-6); min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+  .why__card h3 { margin-bottom: var(--space-2); } .why__card p { margin: 0; font-size: var(--text-sm); }
+  .step { background: #fff; border-radius: var(--radius); padding: var(--space-6); min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+  .step__num { font-size: 2.5rem; font-weight: 300; color: #7fa9a4; letter-spacing: -0.03em; } .step hr { border: 0; border-top: 1px solid var(--color-line); margin: var(--space-4) 0 0; }
+  .step h3 { margin-bottom: var(--space-2); } .step p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+  .ind { display: grid; gap: var(--space-12); align-items: center; } @media (min-width: 960px) { .ind { grid-template-columns: 1fr 1.3fr; } }
+  .ind .head { margin: 0; }
+  .ind__grid { display: grid; gap: var(--space-3); } @media (min-width: 560px) { .ind__grid { grid-template-columns: 1fr 1fr; } }
+  .tile { display: flex; align-items: center; gap: var(--space-4); background: #fff; border-radius: 20px; padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4); font-weight: 500; color: var(--color-ink); }
+  .case { background: #fff; border-radius: var(--radius-lg); padding: 10px; display: flex; flex-direction: column; }
+  .case__img { position: relative; } .case__img :global(.media) { border-radius: 24px; }
+  .chip { position: absolute; top: 16px; left: 16px; padding: .35rem .8rem; border-radius: 999px; background: rgba(30,36,34,.55); backdrop-filter: blur(8px); color: #fff; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; }
+  .case__body { padding: var(--space-6) var(--space-4) var(--space-2); } .case__body h3 { margin-bottom: var(--space-3); } .case__body p { color: var(--color-muted); margin-bottom: var(--space-4); }
+  .case__body .svc__link { padding-inline: 0 var(--space-2); }
+  .quote { margin: 0; background: var(--color-dark); color: #fff; border-radius: var(--radius-lg); padding: var(--space-8); min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+  .quote__mark { font-size: 4rem; line-height: .6; color: #7fa9a4; }
+  .quote blockquote { margin: 0; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); font-weight: 300; line-height: 1.4; color: #fff; }
+  .quote figcaption { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); color: rgba(255,255,255,.6); } .quote figcaption strong { color: #fff; }
+  .quote img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-brand); color: #fff; font-weight: 600; }
+  .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
+  .faqs { display: grid; gap: var(--space-12); align-items: start; } @media (min-width: 960px) { .faqs { grid-template-columns: 1fr 1.2fr; } }
+  .faqs .head { margin: 0; } .faqs .head :global(.btn) { margin-top: var(--space-6); }
 </style>
