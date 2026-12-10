@@ -33,7 +33,7 @@ const { data } = post;
   {more.length > 0 && (
     <section class="section section--surface"><div class="container">
       <h2 class="t3">Keep reading</h2>
-      <div class="grid grid--2">{more.map((p) => <ArticleCard post={p} />)}</div>
+      <div class="grid grid--2">{more.map((p) => <ArticleCard post={p} level="h4" />)}</div>
     </div></section>
   )}
   <CTA eyebrow="Let's talk" title="Have a challenge on your mind?" label="Talk to Our Team" />

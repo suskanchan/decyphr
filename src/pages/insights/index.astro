@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
+import HeroSplit from "../../components/HeroSplit.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import CategoryNav from "../../components/CategoryNav.astro";
 import Media from "../../components/Media.astro";
 import Button from "../../components/Button.astro";
+import Icon from "../../components/Icon.astro";
 import { getPosts, unique, slugify, readingTime } from "../../utils/insights";
+import { site } from "../../data/site";
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.featured) ?? posts[0];
@@ -14,35 +15,77 @@ const rest = posts.filter((p) => p.id !== featured?.id);
 const categories = unique(posts.map((p) => p.data.category));
 ---
 <BaseLayout title="Insights" description="Ideas for clearer decisions and stronger businesses: strategy, finance, operations and leadership.">
-  <PageHero eyebrow="Stravelle Insights" title="Ideas for clearer decisions and stronger businesses." intro="Practical thinking on strategy, financial performance, leadership and operations." media={false} />
+  <HeroSplit eyebrow="Stravelle Insights" title="Ideas for clearer decisions and stronger businesses." intro="Practical thinking on strategy, financial performance, leadership and operations, for the questions business leaders are working through today." titleWidth="9em" />
+
   {posts.length === 0 ? (
-    <section class="section section--surface"><div class="container empty"><h2 class="t3">No articles yet</h2><p>Add a Markdown file to <code>src/content/insights/</code> and it will appear here.</p></div></section>
+    <section class="section"><div class="container empty"><h2 class="t3">No articles yet</h2><p>Add a Markdown file to <code>src/content/insights/</code> and it will appear here.</p></div></section>
   ) : (
     <>
       {featured && (
-        <section class="section section--surface">
-          <div class="container split">
-            <Media ratio="3 / 2" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
-            <div>
-              <span class="eyebrow">Featured · {featured.data.category} · {readingTime(featured.body)} min read{featured.data.sample && " · Sample article"}</span>
-              <h2>{featured.data.title}</h2>
-              <p class="lead">{featured.data.description}</p>
-              <Button href={`/insights/${featured.id}`}>Read the Article</Button>
-            </div>
+        <section class="feature-wrap">
+          <div class="container">
+            <article class="feature" data-reveal>
+              <Media ratio="6 / 5" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
+              <div class="feature__body">
+                <p class="meta"><a class="tagchip" href={`/insights/category/${slugify(featured.data.category)}`}>{featured.data.category}</a><span>{readingTime(featured.body)} min read</span>{featured.data.sample && <span class="badge">Sample</span>}</p>
+                <h2 class="feature__title">{featured.data.title}</h2>
+                <p class="feature__desc">{featured.data.description}</p>
+                <Button href={`/insights/${featured.id}`}>Read the Article</Button>
+              </div>
+            </article>
           </div>
         </section>
       )}
-      <section class="section">
+      <section class="articles">
         <div class="container">
-          <SectionHeading eyebrow="Latest articles" title="Browse by topic." />
+          <div data-reveal><span class="eyebrow">Latest articles</span><h2>Browse by topic.</h2></div>
           <CategoryNav categories={categories} />
-          {rest.length > 0 && <div class="grid grid--3">{rest.map((p) => <ArticleCard post={p} />)}</div>}
+          {rest.length > 0 ? <div class="grid grid--2">{rest.map((p) => <ArticleCard post={p} />)}</div> : <p class="empty-note">More articles are on the way.</p>}
         </div>
       </section>
     </>
   )}
-  <section class="section section--dark">
-    <div class="container"><SectionHeading eyebrow="Newsletter" title="A clearer perspective, delivered occasionally." intro="Occasional emails on strategy, finance and operations. Use the subscribe form in the footer." /></div>
+
+  <section class="news-wrap">
+    <div class="container">
+      <div class="news" data-reveal>
+        <span class="eyebrow">Newsletter</span>
+        <h2>A clearer perspective, delivered occasionally.</h2>
+        <p>Practical ideas on strategy, finance and operations in your inbox. No noise, just useful thinking for business leaders.</p>
+        <form class="news__form" action={site.form.endpoint} method="post">
+          <input type="hidden" name="access_key" value={site.form.accessKey} />
+          <input type="hidden" name="redirect" value={site.form.thanksUrl} />
+          <input type="hidden" name="from_name" value={site.name} />
+          <input type="hidden" name="subject" value="New newsletter signup (Insights page)" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <label class="sr-only" for="news-email">Work email</label>
+          <input id="news-email" type="email" name="email" placeholder="Your work email" required />
+          <button type="submit"><span>Subscribe</span><Icon name="plus" size={16} /></button>
+        </form>
+      </div>
+    </div>
   </section>
 </BaseLayout>
-<style> .empty { text-align: center; } </style>
+
+<style>
+  .feature-wrap { padding-bottom: var(--section-y); }
+  .feature { background: #fff; border-radius: var(--radius-lg); padding: 11px; display: grid; }
+  @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .feature :global(.media) { border-radius: 24px; }
+  .feature__body { padding: clamp(1.5rem, 1rem + 2.4vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; font-size: .875rem; color: var(--color-muted); }
+  .badge { padding: .15rem .55rem; border-radius: 999px; background: var(--color-accent); color: var(--color-dark); font-weight: 700; font-size: .6875rem; }
+  .feature__title { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); margin: 0; }
+  .feature__desc { margin: 0 0 var(--space-2); color: var(--color-muted); max-width: 46ch; }
+  .articles { background: #fff; padding-block: var(--section-y); }
+  .articles h2 { margin-bottom: var(--space-8); }
+  .empty { text-align: center; } .empty-note { color: var(--color-muted); }
+  .news-wrap { padding-block: var(--section-y); }
+  .news { max-width: 885px; margin-inline: auto; background: var(--color-sage); border-radius: var(--radius-lg); padding: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(1.25rem, 1rem + 3vw, 3rem); text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .news h2 { max-width: 14ch; margin-bottom: var(--space-4); }
+  .news p { max-width: 44ch; color: var(--color-muted); font-size: 1.0625rem; margin-bottom: var(--space-8); }
+  .news__form { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; width: 100%; }
+  .news__form input[type="email"] { flex: 1 1 260px; max-width: 350px; min-height: 54px; padding: 0 1.4rem; border: 0; border-radius: 999px; background: #fff; font: inherit; color: var(--color-ink); }
+  .news__form button { display: inline-flex; align-items: center; gap: .6rem; min-height: 54px; padding: 0 1.8rem; border: 0; border-radius: 999px; background: var(--color-ink); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+  .news__form button:hover { background: #000; }
+</style>
