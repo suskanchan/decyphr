@@ -16,7 +16,7 @@ When you add real images:
 |      |        |            |         |
 
 ## Fonts
-System font stack. No external font files or font services are used.
+Inter (variable, latin subset), SIL Open Font License 1.1, self-hosted at `public/fonts/inter-var.woff2`. Falls back to the system font stack. No external font services are used.
 
 ## Design reference
 The overall layout and information architecture follow a public design reference for

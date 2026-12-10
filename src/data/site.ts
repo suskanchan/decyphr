@@ -38,7 +38,7 @@ export const site = {
   // Forms post to Web3Forms. Get a free access key at https://web3forms.com and paste it below.
   form: {
     endpoint: "https://api.web3forms.com/submit",
-    accessKey: "YOUR_ACCESS_KEY",
+    accessKey: "PASTE_REAL_KEY",
     thanksUrl: "https://decyphr.pages.dev/thanks",
   },
 };
