@@ -1,0 +1,16 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { site } from "../data/site";
+---
+<LegalPage title="Terms of Use" description={`The terms for using the ${site.name} website.`} updated="December 2026">
+  <h2>Using this site</h2>
+  <p>This website is provided for general information. By using it you agree to these terms.</p>
+  <h2>No professional advice</h2>
+  <p>Articles and other content are general in nature and are not a substitute for advice tailored to your situation.</p>
+  <h2>Intellectual property</h2>
+  <p>Content on this site belongs to {site.name} or its licensors. Please do not reproduce it without permission.</p>
+  <h2>Limitation of liability</h2>
+  <p>We make reasonable efforts to keep information accurate but provide the site as is, without warranties.</p>
+  <h2>Contact</h2>
+  <p>Questions about these terms: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+</LegalPage>

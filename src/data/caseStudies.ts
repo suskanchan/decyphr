@@ -1,0 +1,32 @@
+export const caseStudies = [
+  {
+    slug: "aldermoor-software",
+    client: "Aldermoor Software",
+    tags: "Tech · Strategy",
+    title: "A growth plan leadership could finally agree on",
+    summary: "Aligned a founder-led team around three priorities and a roadmap tied to real capacity.",
+    challenge: "Aldermoor was growing quickly, but leaders held different views on where to invest. Priorities changed monthly and teams were stretched across too many initiatives.",
+    approach: "We interviewed the leadership team, mapped options against capacity and market position, and facilitated workshops to agree a short list of priorities, owners and milestones.",
+    results: ["Three clear priorities agreed by the full leadership team", "A 12-month roadmap with owners and quarterly checkpoints", "Fewer parallel initiatives and clearer trade-offs"],
+  },
+  {
+    slug: "fieldstone-supply",
+    client: "Fieldstone Supply",
+    tags: "Distribution · Operations",
+    title: "Fewer handoffs, clearer ownership",
+    summary: "Cut process friction and gave managers weekly visibility across a fast-growing operation.",
+    challenge: "As order volumes grew, handoffs between teams multiplied. Delays were hard to trace and nobody owned the end-to-end process.",
+    approach: "We mapped the order-to-delivery flow, removed duplicate steps, clarified ownership at each handoff and set a simple weekly operating review.",
+    results: ["Shorter order-to-delivery path with fewer handoffs", "Named owners for each stage of the process", "A weekly review managers could run themselves"],
+  },
+  {
+    slug: "larkspur-goods",
+    client: "Larkspur Goods",
+    tags: "Consumer · Finance",
+    title: "Planning that supports decisions, not just reports",
+    summary: "Rebuilt financial planning so the leadership team could act on it each month.",
+    challenge: "Finance produced detailed reports, but leaders struggled to use them for decisions about hiring, inventory and marketing spend.",
+    approach: "We worked with finance and leaders to define the decisions that mattered, rebuilt the planning model around them and simplified monthly reporting.",
+    results: ["A planning model tied to real business decisions", "Monthly reporting leaders read and act on", "Better visibility of cash needs ahead of key purchases"],
+  },
+];

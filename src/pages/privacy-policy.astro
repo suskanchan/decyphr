@@ -1,0 +1,20 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { site } from "../data/site";
+---
+<LegalPage title="Privacy Policy" description={`How ${site.name} collects, uses and protects personal information.`} updated="December 2026">
+  <h2>Information we collect</h2>
+  <p>We collect information you give us directly, such as your name, work email, company and message when you contact us or subscribe to our newsletter.</p>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To respond to enquiries and provide our services</li>
+    <li>To send newsletters you have asked for</li>
+    <li>To improve our website and understand how it is used</li>
+  </ul>
+  <h2>Sharing</h2>
+  <p>We do not sell personal information. We share it only with service providers who help us run the site and our business, under appropriate safeguards.</p>
+  <h2>Your choices</h2>
+  <p>You can ask us to access, correct or delete your information, or unsubscribe from emails at any time.</p>
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+</LegalPage>

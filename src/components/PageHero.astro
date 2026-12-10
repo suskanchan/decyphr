@@ -1,0 +1,20 @@
+---
+import Media from "./Media.astro";
+interface Props { eyebrow?: string; title: string; intro?: string; ratio?: string; media?: boolean; image?: string; imageAlt?: string; }
+const { eyebrow, title, intro, ratio = "3 / 2", media = true, image, imageAlt = "" } = Astro.props;
+---
+<section class="section page-hero">
+  <div class:list={["container", media && "split"]}>
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {intro && <p class="lead">{intro}</p>}
+      <slot />
+    </div>
+    {media && <Media ratio={ratio} src={image} alt={imageAlt} />}
+  </div>
+</section>
+<style>
+  .page-hero { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  h1 { font-size: var(--text-h1); }
+</style>

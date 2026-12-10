@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import CTA from "../../components/CTA.astro";
+import { services } from "../../data/services";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+---
+<BaseLayout title={service.title} description={service.summary}>
+  <PageHero eyebrow="Our services" title={service.title} intro={service.intro} />
+  <section class="section section--surface">
+    <div class="container">
+      <SectionHeading eyebrow="What's included" title="How we can help." />
+      <ul class="points">{service.points.map((p) => <li class="card">{p}</li>)}</ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHeading eyebrow="Related services" title="Often combined with" />
+      <div class="grid grid--2">
+        {others.map((o) => <article class="card"><h3 class="t4">{o.title}</h3><p>{o.summary}</p><a class="link-arrow" href={`/services/${o.slug}`}>Explore</a></article>)}
+      </div>
+    </div>
+  </section>
+  <CTA eyebrow="Next step" title={`Talk to us about ${service.title.toLowerCase()}.`} label="Discuss Your Needs" />
+</BaseLayout>
+<style>
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 720px) { .points { grid-template-columns: repeat(2, 1fr); } }
+</style>

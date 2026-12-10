@@ -1,0 +1,24 @@
+---
+import fs from "node:fs";
+import Button from "./Button.astro";
+interface Props { eyebrow?: string; title: string; text?: string; label: string; href?: string; image?: string; }
+const { eyebrow, title, text, label, href = "/contact", image } = Astro.props;
+const bg = image ?? ["cta-bg.jpg", "cta.jpg"].map((n) => `/images/${n}`).find((p) => fs.existsSync(`./public${p}`));
+---
+<section class="cta-wrap">
+  <div class="panel cta" style={bg ? `--bg:url(${bg})` : undefined}>
+    <div class="panel__in inner">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {text && <p class="lead">{text}</p>}
+      <Button href={href} variant="light">{label}</Button>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-wrap { padding-block: var(--space-4) var(--space-4); }
+  .cta { text-align: center; }
+  .inner { display: flex; flex-direction: column; align-items: center; min-height: 420px; justify-content: center; }
+  h2 { max-width: 18ch; margin-bottom: var(--space-4); }
+  .lead { max-width: 52ch; margin-bottom: var(--space-8); }
+</style>

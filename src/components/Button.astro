@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+interface Props { href: string; variant?: "primary" | "secondary" | "light" | "glass"; icon?: boolean; }
+const { href, variant = "primary", icon = true } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, !icon && "btn--plain"]} href={href}>
+  <span><slot /></span>
+  {icon && <span class="btn__icon" aria-hidden="true"><Icon name="plus" size={16} /></span>}
+</a>
+<style>
+  .btn { display: inline-flex; align-items: center; gap: 1rem; min-height: 52px; padding: 0 .5rem 0 1.5rem; border-radius: 999px; font-size: .875rem; font-weight: 500; text-decoration: none; border: 1px solid transparent; transition: background .2s ease, color .2s ease, transform .2s ease; white-space: nowrap; }
+  .btn--plain { padding-right: 1.5rem; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; transition: transform .25s ease; }
+  .btn:hover .btn__icon { transform: rotate(90deg); }
+  .btn--primary { background: var(--color-ink); color: #fff; } .btn--primary .btn__icon { background: #fff; color: var(--color-ink); } .btn--primary:hover { background: #000; }
+  .btn--secondary { border-color: var(--color-line); background: rgba(255,255,255,.4); color: var(--color-ink); } .btn--secondary .btn__icon { background: var(--color-ink); color: #fff; } .btn--secondary:hover { background: #fff; }
+  .btn--light { background: #fff; color: var(--color-ink); } .btn--light .btn__icon { background: var(--color-ink); color: #fff; }
+  .btn--glass { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); } .btn--glass .btn__icon { background: #fff; color: var(--color-ink); } .btn--glass:hover { background: rgba(255,255,255,.24); }
+</style>

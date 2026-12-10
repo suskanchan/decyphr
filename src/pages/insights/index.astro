@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import Media from "../../components/Media.astro";
+import Button from "../../components/Button.astro";
+import { getPosts, unique, slugify, readingTime } from "../../utils/insights";
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p.id !== featured?.id);
+const categories = unique(posts.map((p) => p.data.category));
+---
+<BaseLayout title="Insights" description="Ideas for clearer decisions and stronger businesses: strategy, finance, operations and leadership.">
+  <PageHero eyebrow="Stravelle Insights" title="Ideas for clearer decisions and stronger businesses." intro="Practical thinking on strategy, financial performance, leadership and operations." media={false} />
+  {posts.length === 0 ? (
+    <section class="section section--surface"><div class="container empty"><h2 class="t3">No articles yet</h2><p>Add a Markdown file to <code>src/content/insights/</code> and it will appear here.</p></div></section>
+  ) : (
+    <>
+      {featured && (
+        <section class="section section--surface">
+          <div class="container split">
+            <Media ratio="3 / 2" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
+            <div>
+              <span class="eyebrow">Featured · {featured.data.category} · {readingTime(featured.body)} min read{featured.data.sample && " · Sample article"}</span>
+              <h2>{featured.data.title}</h2>
+              <p class="lead">{featured.data.description}</p>
+              <Button href={`/insights/${featured.id}`}>Read the Article</Button>
+            </div>
+          </div>
+        </section>
+      )}
+      <section class="section">
+        <div class="container">
+          <SectionHeading eyebrow="Latest articles" title="Browse by topic." />
+          <CategoryNav categories={categories} />
+          {rest.length > 0 && <div class="grid grid--3">{rest.map((p) => <ArticleCard post={p} />)}</div>}
+        </div>
+      </section>
+    </>
+  )}
+  <section class="section section--dark">
+    <div class="container"><SectionHeading eyebrow="Newsletter" title="A clearer perspective, delivered occasionally." intro="Occasional emails on strategy, finance and operations. Use the subscribe form in the footer." /></div>
+  </section>
+</BaseLayout>
+<style> .empty { text-align: center; } </style>

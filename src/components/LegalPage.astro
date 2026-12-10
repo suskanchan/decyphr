@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+interface Props { title: string; description: string; updated: string; }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <PageHero eyebrow="Legal" title={title} intro={`Last updated ${updated}.`} media={false} />
+  <section class="section">
+    <div class="container legal">
+      <p class="legal__note"><strong>Template text.</strong> Replace this with wording reviewed by a qualified professional before launch.</p>
+      <slot />
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal { max-width: 46rem; }
+  .legal__note { padding: 0.875rem 1rem; border: 1px dashed currentColor; border-radius: 0.5rem; margin-bottom: 2rem; font-size: 0.9375rem; }
+  .legal :global(h2) { margin-top: 2.25rem; margin-bottom: 0.75rem; }
+  .legal :global(p), .legal :global(li) { line-height: 1.7; }
+  .legal :global(ul) { padding-left: 1.25rem; }
+</style>

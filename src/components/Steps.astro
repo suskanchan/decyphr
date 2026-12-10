@@ -1,0 +1,18 @@
+---
+interface Props { items: { title: string; text: string }[]; }
+const { items } = Astro.props;
+---
+<ol class="steps">
+  {items.map((it, i) => (
+    <li><div><span class="n">{String(i + 1).padStart(2, "0")}</span><hr /></div><div><h3 class="t4">{it.title}</h3><p>{it.text}</p></div></li>
+  ))}
+</ol>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  li { background: #fff; border-radius: var(--radius); padding: var(--space-6); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); }
+  .n { font-size: 2.5rem; font-weight: 300; color: #7fa9a4; letter-spacing: -0.03em; }
+  hr { border: 0; border-top: 1px solid var(--color-line); margin: var(--space-4) 0 0; }
+  h3 { margin-bottom: var(--space-2); } p { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+</style>
