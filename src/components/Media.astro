@@ -6,7 +6,5 @@ const { src, alt = "", ratio = "4 / 3" } = Astro.props;
   {src ? <img src={src} alt={alt} loading="lazy" /> : <div class="ph" role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"}></div>}
 </div>
 <style>
-  .media { overflow: hidden; border-radius: var(--radius); }
-  .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .ph { width: 100%; height: 100%; background: linear-gradient(135deg, var(--color-surface-2), #cfdcd6 55%, #b7cbc2); }
 </style>
