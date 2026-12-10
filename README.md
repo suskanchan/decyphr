@@ -58,4 +58,4 @@ New categories and tags get their own archive pages automatically.
 Put files in `public/images/` and pass the path: `<Media src="/images/team-1.jpg" alt="Describe it" ratio="4 / 5" />`. Without `src`, a neutral placeholder is shown.
 
 ## Forms
-The contact and newsletter forms currently post to `#`, so they do nothing on submit. Point their `action` at a form service (Formspree, Web3Forms) or a Cloudflare Pages Function before going live.
+The contact form and the footer newsletter form post to [Web3Forms](https://web3forms.com). Get a free access key there and set it in `src/data/site.ts` (`form.accessKey`). Set `form.thanksUrl` to your live domain's `/thanks` page. Submissions are emailed to the address you registered the key with. Until you replace `YOUR_ACCESS_KEY`, submissions are rejected.

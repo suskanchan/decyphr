@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+---
+<BaseLayout title="Thank you" description="Your message has been sent.">
+  <PageHero eyebrow="Message sent" title="Thank you. We'll be in touch soon." intro="We have received your message and will reply within one business day." media={false} />
+  <section class="section section--surface">
+    <div class="container">
+      <Button href="/">Back to Home</Button>
+    </div>
+  </section>
+</BaseLayout>

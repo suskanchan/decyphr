@@ -27,7 +27,12 @@ const year = new Date().getFullYear();
     <div>
       <h2>Stravelle Insights</h2>
       <p>Occasional notes on strategy, finance and operations.</p>
-      <form class="news" action="#" method="post">
+      <form class="news" action={site.form.endpoint} method="post">
+        <input type="hidden" name="access_key" value={site.form.accessKey} />
+        <input type="hidden" name="redirect" value={site.form.thanksUrl} />
+        <input type="hidden" name="from_name" value={site.name} />
+        <input type="hidden" name="subject" value="New newsletter signup" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         <label class="sr-only" for="footer-email">Email address</label>
         <input id="footer-email" type="email" name="email" placeholder="Your email" required />
         <button type="submit">Subscribe</button>
