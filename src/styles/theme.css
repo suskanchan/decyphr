@@ -76,3 +76,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
   .media img { transition: none; }
 }
+
+/* ---- Blog / shared chips ---- */
+.tagchip { display: inline-flex; align-items: center; padding: .4rem .75rem; border-radius: 999px; background: var(--color-sage); color: var(--color-brand); font-size: .6875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
