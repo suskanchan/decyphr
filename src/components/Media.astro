@@ -1,10 +1,17 @@
 ---
-interface Props { src?: string; alt?: string; ratio?: string; }
-const { src, alt = "", ratio = "4 / 3" } = Astro.props;
+// Responsive image frame. `ratio` is the desktop shape; `tablet` (<=899px) and
+// `phone` (<=639px) are optional overrides. Each falls back to the next larger one.
+interface Props { src?: string; alt?: string; ratio?: string; tablet?: string; phone?: string; position?: string; }
+const { src, alt = "", ratio = "4 / 3", tablet, phone, position } = Astro.props;
+const vars = [`--r:${ratio}`, tablet && `--rt:${tablet}`, phone && `--rp:${phone}`, position && `--pos:${position}`].filter(Boolean).join(";");
 ---
-<div class="media" style={`aspect-ratio:${ratio}`}>
+<div class="media" style={vars}>
   {src ? <img src={src} alt={alt} loading="lazy" /> : <div class="ph" role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"}></div>}
 </div>
 <style>
+  .media { aspect-ratio: var(--r, 4 / 3); }
+  .media img { object-position: var(--pos, 50% 50%); }
   .ph { width: 100%; height: 100%; background: linear-gradient(135deg, var(--color-surface-2), #cfdcd6 55%, #b7cbc2); }
+  @media (max-width: 899px) { .media { aspect-ratio: var(--rt, var(--r, 4 / 3)); } }
+  @media (max-width: 639px) { .media { aspect-ratio: var(--rp, var(--rt, var(--r, 4 / 3))); } }
 </style>

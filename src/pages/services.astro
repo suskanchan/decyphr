@@ -63,7 +63,7 @@ const faqs = [
         </div>
         <p class="hero__intro">Business challenges cross departments. We combine strategic, financial and operational perspectives so your decisions reinforce one another and your team can move forward with confidence.</p>
       </div>
-      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" src={heroImg} alt="" /></div>
+      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" tablet="11 / 8" phone="1.1 / 1" src={heroImg} alt="" /></div>
     </div>
   </section>
 
@@ -148,7 +148,7 @@ const faqs = [
 
   <section class="sec sec--tight">
     <div class="container expect">
-      <div data-reveal><Media ratio="1.14 / 1" src="/images/meeting-room.jpg" alt="" /></div>
+      <div data-reveal><Media ratio="1.14 / 1" tablet="11 / 8" src="/images/meeting-room.jpg" alt="" /></div>
       <div data-reveal>
         <span class="eyebrow">What you can expect</span>
         <h2>Practical outputs your team can use.</h2>
@@ -196,7 +196,8 @@ const faqs = [
   .hero__top h1 { max-width: 760px; margin: 0; }
   .hero__intro { margin: 0; padding-bottom: .5rem; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
   .hero__img :global(.media) { border-radius: var(--radius-lg); }
-  @media (max-width: 799px) { .hero__img :global(.media) { aspect-ratio: 4 / 3 !important; } }
+  @media (max-width: 999px) { .hero__intro { max-width: 34rem; } }
+  
 
   .sec { padding-block: var(--section-y); }
   .sec--tight { padding-block: calc(var(--section-y) * .55); }

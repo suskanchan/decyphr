@@ -32,13 +32,13 @@ const team = [
         </div>
         <p class="hero__intro">We built Stravelle on a simple belief: progress comes when sharp thinking meets practical action. We give leadership teams the perspective, structure and support to make confident decisions and move important work forward.</p>
       </div>
-      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" src="/images/about-hero.jpg" alt="" /></div>
+      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" tablet="11 / 8" phone="1.1 / 1" src="/images/about-hero.jpg" alt="" /></div>
     </div>
   </section>
 
   <section class="sec">
     <div class="container story">
-      <div data-reveal><Media ratio="1.06 / 1" src="/images/story.jpg" alt="" /></div>
+      <div data-reveal><Media ratio="1.06 / 1" tablet="11 / 6" phone="4 / 3" position="50% 30%" src="/images/story.jpg" alt="" /></div>
       <div data-reveal>
         <span class="eyebrow">Our story</span>
         <h2 class="story__title">Every business reaches a point where yesterday's answers stop working.</h2>
@@ -121,7 +121,7 @@ const team = [
   .hero__top h1 { max-width: 700px; margin: 0; }
   .hero__intro { margin: 0; padding-bottom: .5rem; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
   .hero__img :global(.media) { border-radius: var(--radius-lg); }
-  @media (max-width: 799px) { .hero__img :global(.media) { aspect-ratio: 4 / 3 !important; } }
+  
 
   .sec { padding-block: var(--section-y); }
   .sec--tight { padding-block: calc(var(--section-y) * .5) var(--section-y); }

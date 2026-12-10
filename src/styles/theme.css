@@ -89,3 +89,45 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .svc:hover .circle, .case:hover .circle, .article:hover .circle, .svc__more:focus-visible .circle { background: var(--color-ink); color: #fff; }
 .link-arrow::after { transition: transform .25s ease, background .25s ease, color .25s ease; }
 .link-arrow:hover::after, .link-arrow:focus-visible::after { background: var(--color-ink); color: #fff; }
+
+
+/* ===== responsive refinements v1 ===== */
+:root { --text-h1: 2.625rem; --text-h2: 2.125rem; }
+@media (min-width: 810px)  { :root { --text-h1: 3.5rem; --text-h2: 2.625rem; } }
+@media (min-width: 1200px) { :root { --text-h1: 4.5rem; --text-h2: 3.25rem; } }
+h2 { letter-spacing: -0.03em; }
+
+/* home hero */
+@media (min-width: 640px) and (max-width: 1199px) {
+  body .hero__in h1 { max-width: 18ch; }
+  body .hero__lead { max-width: 52ch; }
+}
+@media (max-width: 639px) { body .hero__lead { font-size: 1rem; max-width: none; } }
+
+/* two-column intro + metrics heading on tablet */
+@media (min-width: 700px) and (max-width: 899px) {
+  body .about__top, body .metrics__head { grid-template-columns: 1fr 1fr; }
+}
+
+/* "Why" cards: no stagger, top-aligned on tablet */
+@media (min-width: 640px) and (max-width: 959px) {
+  body .why__grid { align-items: start; }
+  body .why__grid .why__card:nth-child(even) { margin-top: 0; }
+}
+
+/* services: "included" cards stack on tablet (no orphan) */
+@media (min-width: 640px) and (max-width: 999px) {
+  body .cards3:has(.incl) { grid-template-columns: 1fr; }
+}
+
+/* logo strip: single scrolling row on phone */
+@media (max-width: 639px) {
+  body .glyphs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 0 2.75rem; padding: 0 1rem .5rem; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); }
+  body .glyphs::-webkit-scrollbar { display: none; }
+  body .glyphs > li { flex: none; }
+}
+
+/* details */
+body .site-header.scrolled { box-shadow: none; border-bottom-color: transparent; }
+body .num, body .step__num { color: var(--color-brand); }

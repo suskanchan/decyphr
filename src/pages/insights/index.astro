@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import HeroSplit from "../../components/HeroSplit.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import CategoryNav from "../../components/CategoryNav.astro";
 import Media from "../../components/Media.astro";
@@ -15,7 +14,12 @@ const rest = posts.filter((p) => p.id !== featured?.id);
 const categories = unique(posts.map((p) => p.data.category));
 ---
 <BaseLayout title="Insights" description="Ideas for clearer decisions and stronger businesses: strategy, finance, operations and leadership.">
-  <HeroSplit eyebrow="Stravelle Insights" title="Ideas for clearer decisions and stronger businesses." intro="Practical thinking on strategy, financial performance, leadership and operations, for the questions business leaders are working through today." titleWidth="9em" />
+  <section class="ihero">
+    <div class="container ihero__in" data-reveal>
+      <h1>Ideas for clearer decisions and stronger businesses.</h1>
+      <p class="ihero__intro">Practical thinking on strategy, financial performance, leadership and operations, for the questions business leaders are working through today.</p>
+    </div>
+  </section>
 
   {posts.length === 0 ? (
     <section class="section"><div class="container empty"><h2 class="t3">No articles yet</h2><p>Add a Markdown file to <code>src/content/insights/</code> and it will appear here.</p></div></section>
@@ -25,7 +29,7 @@ const categories = unique(posts.map((p) => p.data.category));
         <section class="feature-wrap">
           <div class="container">
             <article class="feature" data-reveal>
-              <Media ratio="6 / 5" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
+              <Media ratio="6 / 5" tablet="7 / 10" phone="6 / 5" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
               <div class="feature__body">
                 <p class="meta"><a class="tagchip" href={`/insights/category/${slugify(featured.data.category)}`}>{featured.data.category}</a><span>{readingTime(featured.body)} min read</span>{featured.data.sample && <span class="badge">Sample</span>}</p>
                 <h2 class="feature__title">{featured.data.title}</h2>
@@ -68,9 +72,12 @@ const categories = unique(posts.map((p) => p.data.category));
 </BaseLayout>
 
 <style>
+  .ihero { padding-block: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+  .ihero h1 { max-width: 14em; margin: 0; }
+  .ihero__intro { max-width: 36rem; margin: var(--space-8) 0 0; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
   .feature-wrap { padding-bottom: var(--section-y); }
   .feature { background: #fff; border-radius: var(--radius-lg); padding: 11px; display: grid; }
-  @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1fr; align-items: center; } }
+  @media (min-width: 640px) { .feature { grid-template-columns: 1fr 1fr; align-items: center; } }
   .feature :global(.media) { border-radius: 24px; }
   .feature__body { padding: clamp(1.5rem, 1rem + 2.4vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0; font-size: .875rem; color: var(--color-muted); }
@@ -82,8 +89,8 @@ const categories = unique(posts.map((p) => p.data.category));
   .empty { text-align: center; } .empty-note { color: var(--color-muted); }
   .news-wrap { padding-block: var(--section-y); }
   .news { max-width: 885px; margin-inline: auto; background: var(--color-sage); border-radius: var(--radius-lg); padding: clamp(2.5rem, 2rem + 3vw, 4.5rem) clamp(1.25rem, 1rem + 3vw, 3rem); text-align: center; display: flex; flex-direction: column; align-items: center; }
-  .news h2 { max-width: 14ch; margin-bottom: var(--space-4); }
-  .news p { max-width: 44ch; color: var(--color-muted); font-size: 1.0625rem; margin-bottom: var(--space-8); }
+  .news h2 { max-width: none; text-wrap: balance; margin-bottom: var(--space-4); }
+  .news p { max-width: 58ch; text-wrap: pretty; color: var(--color-muted); font-size: 1.0625rem; margin-bottom: var(--space-8); }
   .news__form { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; width: 100%; }
   .news__form input[type="email"] { flex: 1 1 260px; max-width: 350px; min-height: 54px; padding: 0 1.4rem; border: 0; border-radius: 999px; background: #fff; font: inherit; color: var(--color-ink); }
   .news__form button { display: inline-flex; align-items: center; gap: .6rem; min-height: 54px; padding: 0 1.8rem; border: 0; border-radius: 999px; background: var(--color-ink); color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
