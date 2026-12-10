@@ -209,7 +209,8 @@ const faqs = [
   .head--center h2 { margin-inline: auto; max-width: none; }
 
   .cards3 { display: grid; gap: 22px; }
-  @media (min-width: 900px) { .cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 640px) { .cards3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .svc { display: flex; flex-direction: column; background: #fff; border-radius: var(--radius-lg); padding: 9px; transition: box-shadow .25s ease; }
   .svc:hover { box-shadow: var(--shadow-card); }
