@@ -7,7 +7,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/case-studies" },
-    { label: "Insights", href: "/insights" },
+    { label: "Insights", href: "/blog/" },
     { label: "Contact", href: "/contact" },
   ],
   company: [
@@ -15,7 +15,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/case-studies" },
-    { label: "Insights", href: "/insights" },
+    { label: "Insights", href: "/blog/" },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ],
