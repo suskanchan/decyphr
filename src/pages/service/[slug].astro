@@ -1,48 +1,10 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
-import CTA from "../../components/CTA.astro";
 import { services } from "../../data/services";
+import ServiceDetail from "../../components/ServiceDetail.astro";
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
-const i = services.findIndex((s) => s.slug === service.slug);
-const others = [1, 2, 3, 4].map((n) => services[(i + n) % services.length]);
-const sections = service.sections ?? [];
 ---
-<BaseLayout title={service.title} description={service.summary}>
-  <PageHero eyebrow="Our services" title={service.title} intro={service.intro} />
-  {service.overview && service.overview.length > 0 && (
-    <section class="section">
-      <div class="container prose">{service.overview.map((p) => <p>{p}</p>)}</div>
-    </section>
-  )}
-  {sections.map((sec, n) => (
-    <section class={n % 2 === 0 ? "section section--surface" : "section"}>
-      <div class="container">
-        <SectionHeading eyebrow={n === 0 ? "What's included" : "Why Decyphr"} title={sec.heading} />
-        {sec.lead.length > 0 && <div class="prose">{sec.lead.map((p) => <p>{p}</p>)}</div>}
-        {sec.items.length > 0 && <ul class="points">{sec.items.map((o) => <li class="card"><h3 class="t4">{o.title}</h3>{o.text && <p>{o.text}</p>}</li>)}</ul>}
-        {sec.closing.length > 0 && <div class="closing prose">{sec.closing.map((p) => <p>{p}</p>)}</div>}
-      </div>
-    </section>
-  ))}
-  <section class="section">
-    <div class="container">
-      <SectionHeading eyebrow="Related services" title="Often combined with" />
-      <div class="grid grid--2">
-        {others.map((o) => <article class="card"><h3 class="t4">{o.title}</h3><p>{o.summary}</p><a class="link-arrow" href={`/service/${o.slug}/`}>Explore</a></article>)}
-      </div>
-    </div>
-  </section>
-  <CTA eyebrow="Next step" title={`Talk to us about ${service.title.toLowerCase()}.`} label="Discuss Your Needs" />
-</BaseLayout>
-<style>
-  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-  @media (min-width: 720px) { .points { grid-template-columns: repeat(2, 1fr); } }
-  .prose { max-width: 760px; } .prose p { font-size: 1.125rem; line-height: 1.75; }
-  .closing { margin-top: var(--space-8); }
-</style>
+<ServiceDetail service={service} />
