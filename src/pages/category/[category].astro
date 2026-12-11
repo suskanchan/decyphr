@@ -1,9 +1,9 @@
 ---
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import PageHero from "../../../components/PageHero.astro";
-import ArticleCard from "../../../components/ArticleCard.astro";
-import CategoryNav from "../../../components/CategoryNav.astro";
-import { getPosts, unique, slugify } from "../../../utils/insights";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import { getPosts, unique, slugify } from "../../utils/insights";
 
 export async function getStaticPaths() {
   const posts = await getPosts();

@@ -121,7 +121,7 @@ const faqs = [
           <article class="svc">
             <Media ratio="4 / 3" src={serviceImgs[i]} alt="" />
             <div class="svc__body"><span class="bracket">[ {String(i + 1).padStart(2, "0")} ]</span><h3 class="t4">{s.title}</h3><p>{s.summary}</p></div>
-            <a class="svc__link" href={`/services/${s.slug}`}><span>Explore {s.title}</span><span class="circle"><Icon name="plus" size={16} /></span></a>
+            <a class="svc__link" href={`/service/${s.slug}/`}><span>Explore {s.title}</span><span class="circle"><Icon name="plus" size={16} /></span></a>
           </article>
         ))}
       </div>

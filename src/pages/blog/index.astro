@@ -31,10 +31,10 @@ const categories = unique(posts.map((p) => p.data.category));
             <article class="feature" data-reveal>
               <Media ratio="6 / 5" tablet="7 / 10" phone="6 / 5" src={featured.data.featuredImage} alt={featured.data.featuredImageAlt} />
               <div class="feature__body">
-                <p class="meta"><a class="tagchip" href={`/insights/category/${slugify(featured.data.category)}`}>{featured.data.category}</a><span>{readingTime(featured.body)} min read</span>{featured.data.sample && <span class="badge">Sample</span>}</p>
+                <p class="meta"><a class="tagchip" href={`/category/${slugify(featured.data.category)}/`}>{featured.data.category}</a><span>{readingTime(featured.body)} min read</span>{featured.data.sample && <span class="badge">Sample</span>}</p>
                 <h2 class="feature__title">{featured.data.title}</h2>
                 <p class="feature__desc">{featured.data.description}</p>
-                <Button href={`/insights/${featured.id}`}>Read the Article</Button>
+                <Button href={`/${featured.id}/`}>Read the Article</Button>
               </div>
             </article>
           </div>

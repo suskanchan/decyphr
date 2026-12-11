@@ -77,13 +77,13 @@ const faqs = [
       <div class="cards3">
         {services.map((s, i) => (
           <article class="svc" data-reveal>
-            <a class="svc__img" href={`/services/${s.slug}`} tabindex="-1" aria-hidden="true"><Media ratio="1.46 / 1" src={cardImgs[i]} alt="" /></a>
+            <a class="svc__img" href={`/service/${s.slug}/`} tabindex="-1" aria-hidden="true"><Media ratio="1.46 / 1" src={cardImgs[i]} alt="" /></a>
             <div class="svc__body">
               <p class="svc__num">[ {pad(i)} ]</p>
-              <h3><a href={`/services/${s.slug}`}>{s.title}</a></h3>
+              <h3><a href={`/service/${s.slug}/`}>{s.title}</a></h3>
               <p class="svc__text">{s.summary}</p>
             </div>
-            <a class="svc__more" href={`/services/${s.slug}`}>
+            <a class="svc__more" href={`/service/${s.slug}/`}>
               <span>Explore {s.title}</span>
               <span class="circle" aria-hidden="true"><Icon name="plus" size={16} /></span>
             </a>

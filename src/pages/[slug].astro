@@ -1,10 +1,10 @@
 ---
 import { render } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Media from "../../components/Media.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
-import CTA from "../../components/CTA.astro";
-import { getPosts, slugify, readingTime, formatDate } from "../../utils/insights";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Media from "../components/Media.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import CTA from "../components/CTA.astro";
+import { getPosts, slugify, readingTime, formatDate } from "../utils/insights";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -18,7 +18,7 @@ const { data } = post;
   <article>
     <header class="section head">
       <div class="container narrow">
-        <p class="crumbs"><a href="/insights">Insights</a> / <a href={`/insights/category/${slugify(data.category)}`}>{data.category}</a></p>
+        <p class="crumbs"><a href="/blog/">Insights</a> / <a href={`/category/${slugify(data.category)}/`}>{data.category}</a></p>
         <h1>{data.title}</h1>
         <p class="lead">{data.description}</p>
         <p class="meta">{formatDate(data.pubDate)} · {readingTime(post.body)} min read {data.sample && <span class="badge">Sample article</span>}</p>
@@ -27,7 +27,7 @@ const { data } = post;
     <div class="container narrow"><Media ratio="16 / 9" src={data.featuredImage} alt={data.featuredImageAlt} /></div>
     <div class="container narrow body">
       <div class="prose"><Content /></div>
-      {data.tags.length > 0 && <p class="tags">{data.tags.map((t) => <a href={`/insights/tag/${slugify(t)}`}>#{t}</a>)}</p>}
+      {data.tags.length > 0 && <p class="tags">{data.tags.map((t) => <a href={`/tag/${slugify(t)}/`}>#{t}</a>)}</p>}
     </div>
   </article>
   {more.length > 0 && (
