@@ -16,3 +16,8 @@
 - programming-language-developer-bias
 - subprime-crisis-simple-explanation
 - tenant-ledger-errorsthe-silent-risk-undermining-portfolio-reporting-in-yardi-mri
+
+## Services to check (parsed from WordPress)
+- business-intelligence: THIN: no real body, intro only; no sections parsed
+- business-planner: THIN: no real body, intro only; no sections parsed
+- business-strategy: THIN: no real body, intro only; no sections parsed
