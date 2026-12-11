@@ -1,0 +1,24 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import CTA from "./CTA.astro";
+interface Props { entry: any; }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+  <PageHero eyebrow="Case study" title={entry.data.title} intro={entry.data.description} />
+  <section class="section">
+    <div class="container narrow prose"><Content /></div>
+  </section>
+  <CTA eyebrow="Your story" title="Your challenge could be the next story." label="Discuss Your Challenge" />
+</BaseLayout>
+<style>
+  .narrow { max-width: 760px; }
+  .prose :global(h2) { font-size: var(--text-h3); margin-top: var(--space-12); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(li) { font-size: 1.125rem; line-height: 1.75; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.4rem; margin: 0 0 var(--space-4); }
+  .prose :global(a) { color: var(--color-brand); text-underline-offset: 3px; }
+</style>

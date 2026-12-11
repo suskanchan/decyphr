@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import CategoryNav from "../../components/CategoryNav.astro";
+import { getPosts, unique, slugify } from "../../utils/insights";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return unique(posts.map((p) => p.data.category)).map((label) => ({
+    params: { category: slugify(label) },
+    props: { label, posts: posts.filter((p) => p.data.category === label), categories: unique(posts.map((p) => p.data.category)) },
+  }));
+}
+const { label, posts, categories } = Astro.props;
+---
+<BaseLayout title={`${label} articles`} description={`Insights on ${label.toLowerCase()} from Decyphr.`}>
+  <PageHero eyebrow="Category" title={label} media={false} />
+  <section class="section section--surface"><div class="container">
+    <CategoryNav categories={categories} active={slugify(label)} />
+    <h2 class="sr-only">Articles</h2><div class="grid grid--2">{posts.map((p) => <ArticleCard post={p} level="h2" />)}</div>
+  </div></section>
+</BaseLayout>
