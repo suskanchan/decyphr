@@ -11,10 +11,10 @@ const isActive = (href: string) => (href === "/" ? path === "/" : path === href 
     <nav id="primary-nav" class="nav" aria-label="Primary" data-nav>
       <ul>
         {site.nav.map((item) => <li><a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a></li>)}
-        <li class="only-mobile"><Button href="/contact-us/">Book a Consultation</Button></li>
+        <li class="only-mobile"><Button href="/contact">Book a Consultation</Button></li>
       </ul>
     </nav>
-    <div class="cta-desktop"><Button href="/contact-us/">Book a Consultation</Button></div>
+    <div class="cta-desktop"><Button href="/contact">Book a Consultation</Button></div>
     <button class="toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
       <span class="sr-only">Toggle menu</span><span class="bars" aria-hidden="true"></span>
     </button>

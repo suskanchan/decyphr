@@ -1,0 +1,173 @@
+---
+import fs from "node:fs";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Media from "../components/Media.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import CTA from "../components/CTA.astro";
+
+const pick = (...names: string[]) => names.map((n) => `/images/${n}`).find((p) => fs.existsSync(`./public${p}`));
+const careersImg = pick("about-careers.jpg", "about-2.jpg");
+
+const principles = [
+  { icon: "search", title: "Start with understanding", text: "Listen first, so advice fits the real situation." },
+  { icon: "target", title: "Be clear about what matters", text: "Focus attention on the few decisions with the greatest impact." },
+  { icon: "gear", title: "Make it practical", text: "Build recommendations around real people, resources and limits." },
+  { icon: "users", title: "Work in partnership", text: "Bring your team into the work and build shared ownership." },
+  { icon: "verified", title: "Stay accountable", text: "Keep outcomes and learning visible throughout." },
+];
+const team = [
+  { name: "Rowan Hale", role: "Managing Partner", bio: "Works with executive teams on strategic direction, growth planning and the decisions that shape the business." },
+  { name: "Priya Nair", role: "Director, Financial Advisory", bio: "Focuses on financial visibility, planning discipline and performance management." },
+  { name: "Jordan Ellis", role: "Director, Operations", bio: "Focuses on operating models, process improvement and execution systems." },
+];
+---
+<BaseLayout title="About" description="Learn how Stravelle helps leadership teams make clearer decisions and turn them into lasting progress.">
+  <section class="hero">
+    <div class="container">
+      <div class="hero__top" data-reveal>
+        <div>
+          <span class="eyebrow">Who we are</span>
+          <h1>Better business decisions begin with a clearer perspective.</h1>
+        </div>
+        <p class="hero__intro">We built Stravelle on a simple belief: progress comes when sharp thinking meets practical action. We give leadership teams the perspective, structure and support to make confident decisions and move important work forward.</p>
+      </div>
+      <div class="hero__img" data-reveal><Media ratio="2.2 / 1" tablet="11 / 8" phone="1.1 / 1" src="/images/about-hero.jpg" alt="" /></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container story">
+      <div data-reveal><Media ratio="1.06 / 1" tablet="11 / 6" phone="4 / 3" position="50% 30%" src="/images/story.jpg" alt="" /></div>
+      <div data-reveal>
+        <span class="eyebrow">Our story</span>
+        <h2 class="story__title">Every business reaches a point where yesterday's answers stop working.</h2>
+        <p>It might be a new market, growing complexity, stalled performance or a team that has lost alignment. Those moments call for fresh thinking and a steady plan.</p>
+        <p>We bring strategy, finance and operations together so recommendations hold up in the real world, and so your team can carry them forward.</p>
+      </div>
+    </div>
+    <div class="container mv">
+      <article class="mvcard" data-reveal>
+        <span class="circle circle--lg" aria-hidden="true"><Icon name="flag" size={22} /></span>
+        <div><h3>Our Mission</h3><p>Make better decisions more accessible, and help organisations turn them into lasting progress.</p></div>
+      </article>
+      <article class="mvcard" data-reveal>
+        <span class="circle circle--lg" aria-hidden="true"><Icon name="eye" size={22} /></span>
+        <div><h3>Our Vision</h3><p>Organisations that grow deliberately, operate confidently and create value that lasts.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel panel--ink pr">
+    <div class="panel__in">
+      <div class="head" data-reveal>
+        <span class="eyebrow">Our principles</span>
+        <h2>How we work with every client.</h2>
+        <p>Five commitments guide every engagement, from the first conversation to the last review.</p>
+      </div>
+      <div class="pgrid">
+        {principles.map((p) => (
+          <article class="pcard" data-reveal>
+            <span class="circle circle--lg" aria-hidden="true"><Icon name={p.icon} size={22} /></span>
+            <div><h3>{p.title}</h3><p>{p.text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="head head--light" data-reveal>
+        <span class="eyebrow">Leadership</span>
+        <h2>The people guiding your progress.</h2>
+        <p>Experienced advisors across strategy, finance and operations.</p>
+      </div>
+      <div class="tgrid">
+        {team.map((t, i) => (
+          <article class="tcard" data-reveal>
+            <Media ratio="0.95 / 1" src={`/images/team-${i + 1}.jpg`} alt={`Portrait of ${t.name}`} />
+            <div class="tcard__body">
+              <h3>{t.name}</h3>
+              <p class="tcard__role">{t.role}</p>
+              <p class="tcard__bio">{t.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="container">
+      <div class="careers" data-reveal>
+        <Media ratio="1.2 / 1" src={careersImg} alt="" />
+        <div class="careers__body">
+          <span class="eyebrow">Careers</span>
+          <h2>Do thoughtful work with people who care about progress.</h2>
+          <p>We are always interested in curious, collaborative people with fresh ideas and a bias toward action.</p>
+          <Button href="/careers">Explore Careers</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTA eyebrow="Start here" title="Let's make progress with purpose." text="Bring us your biggest question and we'll help you find a clear place to start." label="Start a Conversation" />
+</BaseLayout>
+<style>
+  .hero { padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0; }
+  .hero__top { display: grid; gap: var(--space-8); align-items: end; margin-bottom: clamp(2rem, 1rem + 3vw, 3.75rem); }
+  @media (min-width: 900px) { .hero__top { grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: var(--space-16); } }
+  .hero__top h1 { max-width: 700px; margin: 0; }
+  .hero__intro { margin: 0; padding-bottom: .5rem; color: var(--color-muted); font-size: 1.0625rem; line-height: 1.65; }
+  .hero__img :global(.media) { border-radius: var(--radius-lg); }
+  
+
+  .sec { padding-block: var(--section-y); }
+  .sec--tight { padding-block: calc(var(--section-y) * .5) var(--section-y); }
+  .head { margin-bottom: var(--space-12); }
+  .head h2 { margin: 0 0 var(--space-4); max-width: 640px; }
+  .head p { margin: 0; max-width: 56ch; color: var(--color-muted); font-size: 1.0625rem; }
+
+  .story { display: grid; gap: var(--space-12); align-items: center; }
+  @media (min-width: 900px) { .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; } }
+  .story :global(.media) { border-radius: var(--radius-lg); }
+  .story__title { margin: 0 0 var(--space-6); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); max-width: 14em; }
+  .story p { color: var(--color-muted); font-size: 1.0625rem; }
+
+  .mv { display: grid; gap: 22px; margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  @media (min-width: 700px) { .mv { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .mvcard { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12); min-height: 268px; padding: 28px; background: #fff; border-radius: var(--radius-lg); }
+  .circle--lg { width: 52px; height: 52px; }
+  .mvcard h3 { margin: 0 0 var(--space-2); font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; }
+  .mvcard p { margin: 0; font-size: .9375rem; color: var(--color-muted); }
+
+  .pr { margin-block: 16px; }
+  .pr :global(.eyebrow) { color: #fff; border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); }
+  .pr .head p { color: rgba(255, 255, 255, .72); }
+  .pgrid { display: grid; gap: 18px; }
+  @media (min-width: 640px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pcard { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12); min-height: 282px; padding: 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); border-radius: 28px; }
+  .pcard .circle { background: rgba(255, 255, 255, .1); color: #fff; }
+  .pcard h3 { margin: 0 0 var(--space-2); font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; color: #fff; }
+  .pcard p { margin: 0; font-size: .9375rem; color: rgba(255, 255, 255, .7); }
+
+  .tgrid { display: grid; gap: 22px; }
+  @media (min-width: 640px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .tgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tcard { background: #fff; border-radius: var(--radius-lg); padding: 9px 9px 28px; }
+  .tcard :global(.media) { border-radius: var(--radius); }
+  .tcard__body { padding: var(--space-6) 16px 0; }
+  .tcard h3 { margin: 0 0 var(--space-2); font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em; }
+  .tcard__role { margin: 0 0 var(--space-3); font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-brand); }
+  .tcard__bio { margin: 0; font-size: .9375rem; color: var(--color-muted); }
+
+  .careers { display: grid; overflow: hidden; background: #fff; border-radius: var(--radius-lg); }
+  @media (min-width: 900px) { .careers { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+  .careers :global(.media) { border-radius: 0; }
+  @media (min-width: 900px) { .careers :global(.media) { aspect-ratio: auto !important; height: 100%; min-height: 360px; } }
+  .careers__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(2rem, 1rem + 3vw, 4rem); }
+  .careers h2 { margin: 0 0 var(--space-4); font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); max-width: 16em; }
+  .careers p { margin: 0 0 var(--space-8); max-width: 46ch; color: var(--color-muted); }
+</style>

@@ -4,8 +4,8 @@ interface Props { categories: string[]; active?: string; }
 const { categories, active } = Astro.props;
 ---
 <nav class="filters" aria-label="Browse by category">
-  <a href="/blog/" aria-current={!active ? "page" : undefined}>All</a>
-  {categories.map((c) => <a href={`/category/${slugify(c)}/`} aria-current={active === slugify(c) ? "page" : undefined}>{c}</a>)}
+  <a href="/insights" aria-current={!active ? "page" : undefined}>All</a>
+  {categories.map((c) => <a href={`/insights/category/${slugify(c)}`} aria-current={active === slugify(c) ? "page" : undefined}>{c}</a>)}
 </nav>
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-12); }

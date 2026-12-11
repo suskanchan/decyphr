@@ -6,12 +6,12 @@ interface Props { post: Post; level?: "h2" | "h3" | "h4"; }
 const { post, level = "h3" } = Astro.props;
 const Heading = level;
 const { data } = post;
-const href = `/${post.id}/`;
+const href = `/insights/${post.id}`;
 ---
 <article class="article acard">
   <a class="acard__img" href={href} tabindex="-1" aria-hidden="true"><Media ratio="2.4 / 1" src={data.featuredImage} alt={data.featuredImageAlt} /></a>
   <div class="acard__body">
-    <p class="acard__meta"><a class="tagchip" href={`/category/${slugify(data.category)}/`}>{data.category}</a><span>{readingTime(post.body)} min read</span>{data.sample && <span class="badge">Sample</span>}</p>
+    <p class="acard__meta"><a class="tagchip" href={`/insights/category/${slugify(data.category)}`}>{data.category}</a><span>{readingTime(post.body)} min read</span>{data.sample && <span class="badge">Sample</span>}</p>
     <Heading class="t4"><a href={href}>{data.title}</a></Heading>
     <p class="acard__desc">{data.description}</p>
   </div>

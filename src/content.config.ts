@@ -19,9 +19,4 @@ const insights = defineCollection({
   }),
 });
 
-const stories = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/stories" }),
-  schema: z.object({ title: z.string(), description: z.string() }),
-});
-
-export const collections = { insights, stories };
+export const collections = { insights };
