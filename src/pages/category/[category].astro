@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 const { label, posts, categories } = Astro.props;
 ---
-<BaseLayout title={`${label} articles`} description={`Insights on ${label.toLowerCase()} from Stravelle.`}>
+<BaseLayout title={`${label} articles`} description={`Insights on ${label.toLowerCase()} from Decyphr.`}>
   <PageHero eyebrow="Category" title={label} media={false} />
   <section class="section section--surface"><div class="container">
     <CategoryNav categories={categories} active={slugify(label)} />

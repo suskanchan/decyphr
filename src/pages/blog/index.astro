@@ -13,11 +13,11 @@ const featured = posts.find((p) => p.data.featured) ?? posts[0];
 const rest = posts.filter((p) => p.id !== featured?.id);
 const categories = unique(posts.map((p) => p.data.category));
 ---
-<BaseLayout title="Insights" description="Ideas for clearer decisions and stronger businesses: strategy, finance, operations and leadership.">
+<BaseLayout rawTitle="IT Consulting Blog | IT Consulting Tips - Decyphr Guides" description="Practical IT consulting tips and guides from the Decyphr team: data, ERP, finance systems and technology.">
   <section class="ihero">
     <div class="container ihero__in" data-reveal>
-      <h1>Ideas for clearer decisions and stronger businesses.</h1>
-      <p class="ihero__intro">Practical thinking on strategy, financial performance, leadership and operations, for the questions business leaders are working through today.</p>
+      <h1>IT consulting insights and guides.</h1>
+      <p class="ihero__intro">Practical notes from the Decyphr team on data, ERP, finance systems and technology.</p>
     </div>
   </section>
 
@@ -54,8 +54,8 @@ const categories = unique(posts.map((p) => p.data.category));
     <div class="container">
       <div class="news" data-reveal>
         <span class="eyebrow">Newsletter</span>
-        <h2>A clearer perspective, delivered occasionally.</h2>
-        <p>Practical ideas on strategy, finance and operations in your inbox. No noise, just useful thinking for business leaders.</p>
+        <h2>New articles, delivered occasionally.</h2>
+        <p>Practical ideas on data, ERP and IT consulting in your inbox. No noise, just useful thinking.</p>
         <form class="news__form" action={site.form.endpoint} method="post">
           <input type="hidden" name="access_key" value={site.form.accessKey} />
           <input type="hidden" name="redirect" value={site.form.thanksUrl} />

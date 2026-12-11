@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import CTA from "../components/CTA.astro";
+---
+<BaseLayout title="Our Team" description="Decyphr's team is made up of experienced professionals from top-tier academic institutions, with a strong foundation in engineering and management.">
+  <PageHero eyebrow="Our Team" title="Experienced professionals who love solving hard problems." intro="Our team comprises talented and experienced professionals from top-tier academic institutions who are passionate about delivering exceptional consulting services." media={false} />
+  <section class="section">
+    <div class="container text">
+      <p data-reveal>With a strong foundation in engineering and management, our team members bring a unique blend of skills, expertise, and perspectives to help our clients solve their most pressing challenges.</p>
+      <p data-reveal>We are a bunch of IIM grads with an engineering background who have an ideology of taking up consulting in a non legacy manner, a way that no company has approached before.</p>
+      <p class="actions" data-reveal><Button href="/about-us/">About Decyphr</Button> <Button href="/careers/" variant="secondary">Careers</Button></p>
+    </div>
+  </section>
+  <CTA eyebrow="Get in touch" title="Come decipher your business with us." label="Contact us" href="/contact-us/" />
+</BaseLayout>
+<style>
+  .text { max-width: 46rem; margin-inline: auto; } .text p { margin: 0 0 1.25rem; font-size: var(--text-lg); line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

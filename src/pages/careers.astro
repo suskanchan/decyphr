@@ -1,50 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
-import SectionHeading from "../components/SectionHeading.astro";
-import Media from "../components/Media.astro";
 import Button from "../components/Button.astro";
-import CTA from "../components/CTA.astro";
+import { site } from "../data/site";
 
-const values = ["Curiosity and intellectual honesty", "A practical, solutions-focused mindset", "Clear communication and collaboration", "Ownership, reliability and follow-through", "Respect for different perspectives"];
-const roles = [
-  { title: "Business Analyst", type: "Full-time", location: "San Francisco (Hybrid)", text: "Research, analyse and turn findings into clear recommendations for client teams." },
-  { title: "Consulting Associate", type: "Full-time", location: "San Francisco (Hybrid)", text: "Help structure client challenges and plan implementation alongside senior advisors." },
+const responsibilities = [
+  "Develop and maintain web scraping scripts to collect data from various sources",
+  "Design and develop full stack web applications using Python and associated frameworks such as Django or Flask",
+  "Develop RESTful APIs to support data exchange with other applications",
+  "Develop and implement data analytics algorithms to analyze collected data",
+  "Collaborate with cross-functional teams to support the implementation of strategic initiatives",
+  "Participate in code reviews and provide feedback to team members",
+  "Ensure compliance with software development best practices and standards",
+  "Maintain and ensure accuracy of software documentation",
+  "Troubleshoot and debug software issues as they arise",
 ];
+const qualifications = [
+  "Minimum qualification should be B.Tech or B.E. with a minimum work experience of 2 years",
+  "Demonstrated experience in Python programming and web development",
+  "Strong proficiency in web scraping technologies such as Beautiful Soup or Scrapy",
+  "Experience with data analytics and visualization tools such as Pandas and Matplotlib",
+  "Strong understanding of RESTful API development",
+  "Proficiency in front-end web development technologies such as HTML, CSS, and JavaScript",
+  "Strong proficiency in Python frameworks such as Django or Flask",
+  "Excellent communication and interpersonal skills",
+  "Ability to work independently and as part of a team",
+];
+const job = "Python Full Stack Developer – Web Scraping and Data Analytics";
 ---
-<BaseLayout title="Careers" description="Join a small, senior team doing thoughtful work for ambitious organisations.">
-  <PageHero eyebrow="Careers at Stravelle" title="Bring thoughtful ideas. Make meaningful progress." intro="We collaborate closely, care about outcomes and learn from every engagement." />
+<BaseLayout title="Careers" description="Join Decyphr in Bangalore. Open position: Python Full Stack Developer for web scraping and data analytics.">
+  <PageHero eyebrow="Careers at Decyphr" title="Join the team at Decyphr." intro="We are always looking for motivated people who enjoy solving real problems with data and software." media={false} />
   <section class="section section--surface">
-    <div class="container split">
-      <div>
-        <span class="eyebrow">Life at Stravelle</span>
-        <h2 class="t3">Varied, collaborative work grounded in real challenges.</h2>
-        <p>You'll work on different problems across sectors, with colleagues who share what they know.</p>
-        <h3 class="t4">What we value</h3>
-        <ul class="values">{values.map((v) => <li>{v}</li>)}</ul>
+    <div class="container job">
+      <div class="job__head" data-reveal>
+        <span class="eyebrow">Open position</span>
+        <h2>{job}</h2>
+        <ul class="facts">
+          <li><strong>Company</strong> Decyphr Private Limited</li>
+          <li><strong>Location</strong> Bangalore, India (remote work allowed for candidates based in Bangalore)</li>
+          <li><strong>Job type</strong> Permanent position</li>
+        </ul>
+        <h3 class="t4">Job summary</h3>
+        <p>Decyphr Private Limited is seeking a highly motivated Python Full Stack Developer to join our team for a permanent position. The successful candidate will be responsible for developing and maintaining web scraping scripts, as well as designing and developing full stack web applications. This is a fantastic opportunity for a talented individual to showcase their programming skills while working with a dynamic team of professionals.</p>
       </div>
-      <Media ratio="3 / 2" src="/images/careers.jpg" alt="Colleagues collaborating in an office" />
+      <div class="job__cols">
+        <div data-reveal><h3 class="t4">Responsibilities</h3><ul class="list">{responsibilities.map((r) => <li>{r}</li>)}</ul></div>
+        <div data-reveal><h3 class="t4">Qualifications</h3><ul class="list">{qualifications.map((r) => <li>{r}</li>)}</ul></div>
+      </div>
+      <div class="job__apply" data-reveal>
+        <p>We offer a competitive salary, flexible working hours, and a dynamic work environment. If you are a highly motivated individual looking to take your career to the next level, please apply with your resume and a cover letter.</p>
+        <p>Send in your resume to <a href={`mailto:${site.careersEmail}`}>{site.careersEmail}</a> or <a href="mailto:info@decyphr.in">info@decyphr.in</a>.</p>
+        <Button href={`mailto:${site.careersEmail}?subject=${encodeURIComponent(job)}`}>Apply by email</Button>
+      </div>
     </div>
   </section>
-  <section class="section">
-    <div class="container">
-      <SectionHeading eyebrow="Open positions" title="Current opportunities." intro="Join a small, senior team doing thoughtful work for ambitious organisations." />
-      <div class="roles">
-        {roles.map((r) => (
-          <article class="card role">
-            <div><span class="meta">{r.type} · {r.location}</span><h3 class="t4">{r.title}</h3><p>{r.text}</p></div>
-            <Button href={`mailto:careers@stravelle.example?subject=${encodeURIComponent(r.title)}`}>Apply for this role</Button>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-  <CTA eyebrow="Get in touch" title="Don't see the right role?" text="Send a general application to careers@stravelle.example." label="Email Our Team" href="mailto:careers@stravelle.example" />
 </BaseLayout>
 <style>
-  .values { list-style: none; margin: 0; padding: 0; } .values li { padding: .55rem 0 .55rem 1.6rem; position: relative; border-bottom: 1px solid var(--color-line); }
-  .values li::before { content: "•"; position: absolute; left: 0; color: var(--color-brand); }
-  .roles { display: grid; gap: var(--space-6); }
-  .role { display: grid; gap: var(--space-6); align-items: center; } @media (min-width: 800px) { .role { grid-template-columns: 1fr auto; } }
-  .role:hover { transform: none; box-shadow: none; } .meta { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--color-muted); } .role h3 { margin: var(--space-2) 0; } .role p { margin: 0; }
+  .job { display: grid; gap: var(--space-12); }
+  .job__head h2 { margin: .5rem 0 1.25rem; max-width: 22ch; }
+  .facts { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 6px; } .facts strong { display: inline-block; min-width: 6.5rem; }
+  .job__cols { display: grid; gap: var(--space-8); }
+  @media (min-width: 900px) { .job__cols { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .list { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: .6rem; line-height: 1.55; }
+  .job__apply p { max-width: 60ch; } .job__apply a:not(.btn) { color: var(--color-brand); }
 </style>

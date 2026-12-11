@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import Button from "./Button.astro";
 interface Props { eyebrow?: string; title: string; text?: string; label: string; href?: string; image?: string; }
-const { eyebrow, title, text, label, href = "/contact", image } = Astro.props;
+const { eyebrow, title, text, label, href = "/contact-us/", image } = Astro.props;
 const bg = image ?? ["cta-bg.jpg", "cta.jpg"].map((n) => `/images/${n}`).find((p) => fs.existsSync(`./public${p}`));
 ---
 <section class="cta-wrap">
