@@ -194,7 +194,7 @@ const quotes = [
       <div class="container">
         <div class="head head--split">
           <div><span class="eyebrow">Our latest news</span><h2>Learn about our latest news from the blog.</h2></div>
-          <Button href="/blog/" variant="secondary">View All Articles</Button>
+          <div><Button href="/blog/" variant="secondary">View All Articles</Button></div>
         </div>
         <div class="grid grid--3">{posts.map((p) => <ArticleCard post={p} level="h3" />)}</div>
       </div>
