@@ -14,7 +14,7 @@ import { getPosts } from "../utils/insights";
 const has = (n: string) => fs.existsSync(`./public/images/${n}`);
 const img = (...names: string[]) => { const n = names.find(has); return n ? `/images/${n}` : undefined; };
 const heroImg = img("hero-wide.jpg", "hero.jpg");
-const metricsImg = img("metrics-bg.jpg");
+const metricsImg = undefined as string | undefined;
 const serviceImgs = [img("service-1.jpg", "services-hero.jpg"), img("service-2.jpg", "meeting-room.jpg"), img("service-3.jpg", "about-2.jpg")];
 const caseImgs = [img("case-1.jpg"), img("case-2.jpg")];
 const aboutImgs = [img("about-1.jpg"), img("about-2.jpg"), img("about-3.jpg")];
@@ -26,7 +26,7 @@ const platforms = [
   { name: "Microsoft Dynamics AX", slug: "dynamics" }, { name: "Sage", slug: "sage" }, { name: "Oracle Fusion", slug: "oracle" }, { name: "Python", slug: "python" },
 ].map((p) => ({ ...p, logo: has(`logos/${p.slug}.svg`) ? `/images/logos/${p.slug}.svg` : undefined }));
 
-const featuredSlugs = ["enterprise-data-warehouse", "erp-implementation", "data-analytics", "cloud-infra-deployment", "financial-planning-analysis", "yardi-voyager"];
+const featuredSlugs = ["enterprise-data-warehouse", "erp-implementation", "data-analytics"];
 const featured = featuredSlugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) as typeof services;
 const posts = (await getPosts()).filter((p) => !p.data.sample).slice(0, 3);
 const story = await getEntry("stories", "operating-backbone-4000-unit-portfolio-3");
@@ -39,15 +39,14 @@ const metrics = [
 ];
 const why = [
   { icon: "compass", title: "A non-legacy approach", text: "We take up consulting in a way no company has approached before, and challenge traditional practice." },
-  { icon: "target", title: "Business and engineering together", text: "Founded by IIM graduates with engineering backgrounds, so strategy and implementation sit in one team." },
+  { icon: "target", title: "Engineers who advise", text: "Founded by IIM graduates with engineering backgrounds, so strategy and implementation sit in one team." },
   { icon: "route", title: "Depth in niche domains", text: "Ten years of industry know-how and the expertise to handle very niche domains." },
   { icon: "trend", title: "On demand or long term", text: "We take on both on-demand and long-term projects, and stay open to new domains and technologies." },
 ];
 const journey = [
   { title: "First independent project", text: "Started with our first Business Analytics project." },
   { title: "Reached milestone 10", text: "Completed 10 successful implementations." },
-  { title: "First offshore client", text: "Won our first client outside India." },
-  { title: "Five offshore clients", text: "Successfully onboarded five offshore clients." },
+  { title: "Offshore clients", text: "Won our first client outside India, and have since onboarded five." },
   { title: "From consulting to company", text: "Rebranded and consolidated all projects under one name: Decyphr." },
 ];
 const quotes = [
@@ -91,7 +90,7 @@ const quotes = [
           <Button href="/about-us/" variant="secondary">Get to Know Decyphr</Button>
         </div>
       </div>
-      <div class="about__row">{aboutImgs.map((s, i) => <Media ratio="4 / 3" src={s} alt={aboutAlts[i]} />)}</div>
+      <div class="about__row">{aboutImgs.map((s, i) => <Media ratio="17 / 16" src={s} alt={aboutAlts[i]} />)}</div>
     </div>
   </section>
 
@@ -145,7 +144,7 @@ const quotes = [
   <section class="section">
     <div class="container">
       <div class="head head--center"><span class="eyebrow">Our journey</span><h2>From a first project to a company.</h2></div>
-      <div class="grid grid--3">
+      <div class="journey">
         {journey.map((a, i) => (
           <div class="step"><div><span class="step__num">{String(i + 1).padStart(2, "0")}</span><hr /></div><div><h3 class="t4">{a.title}</h3><p>{a.text}</p></div></div>
         ))}
@@ -176,7 +175,7 @@ const quotes = [
       <div class="grid grid--3">
         {quotes.map((q, n) => { const long = q.quote.split(" ").length > 20; return (
           <figure class="quote">
-            <span class="quote__mark" aria-hidden="true">“</span>
+            <svg class="quote__mark" viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true"><path d="M9.5 6.5C6.2 7.4 4 10 4 13.6V19h6v-6H7.1c.1-1.8 1.2-3.1 3-3.6L9.5 6.5zm9.5 0c-3.3.9-5.5 3.5-5.5 7.1V19h6v-6h-2.9c.1-1.8 1.2-3.1 3-3.6L19 6.5z"/></svg>
             {long && <input class="qt" type="checkbox" id={`q${n}`} aria-label="Show the full quote" />}
             <blockquote class:list={[long && "clamp"]}>{q.quote}</blockquote>
             {long && <label class="qmore" for={`q${n}`}><span class="more-t">Read more</span><span class="less-t">Show less</span></label>}
@@ -262,6 +261,21 @@ const quotes = [
 </style>
 <style>
   .more { margin-top: var(--space-12); text-align: center; }
+  /* 1. tighter gap below the platforms strip */
+  .trust { padding-bottom: 0; }
+  .trust + .about { padding-top: 7.75rem; }
+  /* 3. pattern behind By the numbers */
+  .metrics { background-image: radial-gradient(60rem 28rem at 88% -10%, rgba(127,169,164,.38), transparent 62%), radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.6px), linear-gradient(135deg, #3b5651 0%, #222a28 100%); background-size: auto, 26px 26px, auto; }
+  .metrics[style] { background-image: linear-gradient(rgba(18,26,24,.5), rgba(18,26,24,.72)), var(--bg); background-size: cover; background-position: center; }
+  /* 5. Why Decyphr cards: equal, squarish */
+  @media (min-width: 640px) { .why__card { aspect-ratio: 1 / 1; min-height: 0; } }
+  /* 6. Journey: five cards as 3 + 2 */
+  .journey { display: grid; gap: var(--space-4); }
+  .journey .step { min-height: 260px; }
+  @media (min-width: 640px) { .journey { grid-template-columns: repeat(2, 1fr); } .journey .step:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 960px) { .journey { grid-template-columns: repeat(4, 1fr); } }
+  /* 7. quote icon */
+  .quote__mark { display: block; width: 44px; height: 44px; color: rgba(255,255,255,.92); }
   .marq { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
   .marq__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marq 45s linear infinite; }
   .marq:hover .marq__track { animation-play-state: paused; }
