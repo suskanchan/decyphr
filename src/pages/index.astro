@@ -1,13 +1,14 @@
 ---
 import fs from "node:fs";
+import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Media from "../components/Media.astro";
-import FAQ from "../components/FAQ.astro";
 import CTA from "../components/CTA.astro";
+import ArticleCard from "../components/ArticleCard.astro";
 import { services } from "../data/services";
-import { caseStudies } from "../data/caseStudies";
+import { getPosts } from "../utils/insights";
 
 // Use a photo if it exists in public/images, otherwise fall back (build-time).
 const has = (n: string) => fs.existsSync(`./public/images/${n}`);
@@ -18,80 +19,63 @@ const serviceImgs = [img("service-1.jpg", "services-hero.jpg"), img("service-2.j
 const caseImgs = [img("case-1.jpg"), img("case-2.jpg")];
 const aboutImgs = [img("about-1.jpg"), img("about-2.jpg"), img("about-3.jpg")];
 const aboutAlts = ["A developer working at a computer in a busy office", "Colleagues planning at a whiteboard during a workshop", "A hand pointing at a product roadmap on a whiteboard"];
-const quoteImgs = [img("testimonial-1.jpg"), img("testimonial-2.jpg")];
 const bgStyle = (u?: string) => (u ? `--bg:url(${u})` : undefined);
 
-const glyphs = [
-  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/></svg>',
-  '<svg viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="5"/></svg>',
-  '<svg viewBox="0 0 32 32"><polygon points="16,4 28,27 4,27"/></svg>',
-  '<svg viewBox="0 0 32 32"><polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5"/></svg>',
-  '<svg viewBox="0 0 32 32"><polygon points="16,3 29,16 16,29 3,16"/></svg>',
-  '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="5"/></svg>',
-  '<svg viewBox="0 0 32 32"><rect x="4" y="6" width="6" height="20" rx="2"/><rect x="13" y="10" width="6" height="16" rx="2"/><rect x="22" y="3" width="6" height="23" rx="2"/></svg>',
-  '<svg viewBox="0 0 32 32"><path d="M13 4h6v9h9v6h-9v9h-6v-9H4v-6h9z"/></svg>',
-];
+const featuredSlugs = ["enterprise-data-warehouse", "erp-implementation", "data-analytics", "cloud-infra-deployment", "financial-planning-analysis", "yardi-voyager"];
+const featured = featuredSlugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) as typeof services;
+const posts = (await getPosts()).filter((p) => !p.data.sample).slice(0, 3);
+const story = await getEntry("stories", "operating-backbone-4000-unit-portfolio-3");
+
 const metrics = [
-  { value: "12+", label: "years of combined advisory experience" },
-  { value: "85+", label: "focused engagements supported" },
-  { value: "24", label: "markets reached through client work" },
-  { value: "92%", label: "of surveyed clients would recommend us" },
+  { value: "10", label: "years of industry know-how" },
+  { value: "10", label: "successful implementations by our second milestone" },
+  { value: "5", label: "offshore clients onboarded" },
+  { value: "18", label: "services across data, ERP and cloud" },
 ];
 const why = [
-  { icon: "compass", title: "Perspective that sees the bigger picture", text: "We connect strategy, finance and operations so decisions reinforce each other." },
-  { icon: "target", title: "Advice built around your business", text: "Recommendations fit your people, resources and constraints, not a template." },
-  { icon: "route", title: "A plan that goes beyond the slide deck", text: "Clear owners, sequencing and measures so work actually moves." },
-  { icon: "trend", title: "Progress with purpose", text: "We keep outcomes visible and adjust as you learn." },
+  { icon: "compass", title: "A non-legacy approach", text: "We take up consulting in a way no company has approached before, and challenge traditional practice." },
+  { icon: "target", title: "Business and engineering together", text: "Founded by IIM graduates with engineering backgrounds, so strategy and implementation sit in one team." },
+  { icon: "route", title: "Depth in niche domains", text: "Ten years of industry know-how and the expertise to handle very niche domains." },
+  { icon: "trend", title: "On demand or long term", text: "We take on both on-demand and long-term projects, and stay open to new domains and technologies." },
 ];
-const approach = [
-  { title: "Listen & understand", text: "Start with your goals, context and constraints." },
-  { title: "Assess & align", text: "Find what matters most and align the leadership team." },
-  { title: "Plan & prioritise", text: "Turn choices into a sequenced, resourced plan." },
-  { title: "Execute & improve", text: "Support delivery and review progress together." },
-];
-const industries = [
-  { icon: "briefcase", label: "Professional Services" }, { icon: "chip", label: "Technology & SaaS" }, { icon: "bag", label: "Consumer & Retail" },
-  { icon: "heart", label: "Healthcare & Wellness" }, { icon: "factory", label: "Manufacturing & Distribution" }, { icon: "coins", label: "Financial & Business Services" },
+const journey = [
+  { title: "First independent project", text: "Started with our first Business Analytics project." },
+  { title: "Reached milestone 10", text: "Completed 10 successful implementations." },
+  { title: "First offshore client", text: "Won our first client outside India." },
+  { title: "Five offshore clients", text: "Successfully onboarded five offshore clients." },
+  { title: "From consulting to company", text: "Rebranded and consolidated all projects under one name: Decyphr." },
 ];
 const quotes = [
-  { quote: "They helped us see the few decisions that mattered and left us with a plan the whole team believed in.", name: "Samira Patel", role: "CEO, Brightwater Labs" },
-  { quote: "Practical, structured and honest. The recommendations were ones we could start acting on the next week.", name: "Tom Whitaker", role: "Managing Director, Cedar & Co" },
-];
-const faqs = [
-  { q: "Who do you work with?", a: "Founders, executives and leadership teams facing growth, change or performance questions across a range of sectors." },
-  { q: "How does an engagement begin?", a: "With a short conversation about your goals and obstacles, followed by a proposed scope and timeline." },
-  { q: "Can you support implementation?", a: "Yes. We can stay involved through delivery, or hand over a plan your team runs itself." },
-  { q: "Do you offer one-off advisory sessions?", a: "Yes. Focused sessions are available for a specific decision or challenge." },
-  { q: "How do you measure success?", a: "We agree measures up front and review them with you as work progresses." },
+  { quote: "Decyphr's outstanding work on our Enterprise Data Warehouse has revolutionized our data management and analytics capabilities. Their expertise, professionalism, and seamless integration exceeded all expectations. A highly recommended solution for any organization seeking to harness the power of data-driven insights!", name: "Sumant Bakshi", role: "Co-Founder, Tech Plus Talent" },
+  { quote: "Decyphr did an amazing job of setting up our Enterprise Data Warehouse from scratch and getting all our data under a single roof. We are currently undergoing our Yardi implementation and the folks are on top of it.", name: "Jacob Keating", role: "Head of Investments, Promise Homes" },
+  { quote: "Working with Decyphr has been an absolute pleasure. Their team of skilled professionals is not only knowledgeable in their field but also dedicated to providing top-notch service and support. They took the time to understand our unique needs and developed a tailored solution that exceeded our expectations. I cannot recommend Decyphr highly enough for any business seeking innovative Accounting and software solutions and exceptional customer care. Suvadeep is a great listener and leads the team and was always there to help us with any request.", name: "Venugopal Hegade M R", role: "Senior Manager, ResiSupport" },
 ];
 ---
-<BaseLayout>
+<BaseLayout title="Leading IT Consulting Company in Bangalore">
   <section class="hero panel" style={bgStyle(heroImg)}>
     <div class="panel__in hero__in">
-      <span class="eyebrow">Business growth strategy</span>
-      <h1>Make your next move your strongest one.</h1>
-      <p class="hero__lead">We give leadership teams the perspective, structure and support to decide with confidence and follow through.</p>
-      <div class="actions"><Button href="/contact" variant="light">Book a Consultation</Button><Button href="/services" variant="glass">Explore Our Services</Button></div>
+      <span class="eyebrow">IT and business consulting · Bangalore</span>
+      <h1>Come decipher your business with us.</h1>
+      <p class="hero__lead">Our bespoke IT consulting solutions employ an unconventional approach to take your business to the next level.</p>
+      <div class="actions"><Button href="/contact-us/" variant="light">Book a Consultation</Button><Button href="/services/" variant="glass">Explore Our Services</Button></div>
     </div>
   </section>
 
   <section class="section trust">
     <div class="container center">
-      <h2 class="t3 light">A trusted partner for teams building what's next.</h2>
-      <p class="lead">We work with founders, executives and leadership teams through change, growth and performance challenges.</p>
-      <p class="label">Trusted by forward-thinking teams</p>
-      <ul class="glyphs" aria-hidden="true">{glyphs.map((g) => <li set:html={g} />)}</ul>
+      <h2 class="t3 light">Ten years of know-how, applied to niche domains.</h2>
+      <p class="lead">We combine 10 years of industry knowhow along with the expertise to handle very niche domains.</p>
     </div>
   </section>
 
   <section class="section about">
     <div class="container">
       <div class="about__top">
-        <div><span class="eyebrow">About Stravelle</span></div>
+        <div><span class="eyebrow">About Decyphr</span></div>
         <div>
-          <h2 class="t3 light">Good strategy creates direction. Great execution creates momentum.</h2>
-          <p class="lead">Consistent decisions, backed by focus, people and systems, are what drive lasting growth. We partner with leadership teams to connect long-term ambition with the practical steps that make progress real.</p>
-          <Button href="/about" variant="secondary">Get to Know Stravelle</Button>
+          <h2 class="t3 light">Consulting, taken up in a non-legacy way.</h2>
+          <p class="lead">We are a bunch of IIM grads with an engineering background who take up consulting in a non-legacy manner, a way that no company has approached before. Based out of Bangalore, the silicon valley of India, we take up on-demand as well as long-term projects.</p>
+          <Button href="/about-us/" variant="secondary">Get to Know Decyphr</Button>
         </div>
       </div>
       <div class="about__row">{aboutImgs.map((s, i) => <Media ratio="4 / 3" src={s} alt={aboutAlts[i]} />)}</div>
@@ -101,8 +85,8 @@ const faqs = [
   <section class="metrics panel" style={bgStyle(metricsImg)}>
     <div class="panel__in">
       <div class="metrics__head">
-        <div><span class="eyebrow">Key metrics</span><h2>Progress you can measure, built on experience.</h2></div>
-        <p>A record of focused engagements, diverse markets and long-term client relationships.</p>
+        <div><span class="eyebrow">By the numbers</span><h2>Experience behind every project.</h2></div>
+        <p>From our first analytics project to a company serving clients across borders.</p>
       </div>
       <div class="grid grid--4">
         {metrics.map((m) => <div class="glass metric"><strong>{m.value}</strong><span>{m.label}</span></div>)}
@@ -113,28 +97,29 @@ const faqs = [
   <section class="section">
     <div class="container">
       <div class="head head--split">
-        <div><span class="eyebrow">What we do</span><h2>The right expertise for your next stage of growth.</h2></div>
-        <p class="lead">Strategic, financial and operational support designed to reinforce each other.</p>
+        <div><span class="eyebrow">What we do</span><h2>Bespoke solutions for your next stage of growth.</h2></div>
+        <p class="lead">Our bespoke business consulting solutions employ an unconventional approach to take your business to the next level.</p>
       </div>
       <div class="grid grid--3">
-        {services.map((s, i) => (
+        {featured.map((s, i) => (
           <article class="svc">
-            <Media ratio="4 / 3" src={serviceImgs[i]} alt="" />
+            <Media ratio="4 / 3" src={serviceImgs[i % serviceImgs.length]} alt="" />
             <div class="svc__body"><span class="bracket">[ {String(i + 1).padStart(2, "0")} ]</span><h3 class="t4">{s.title}</h3><p>{s.summary}</p></div>
             <a class="svc__link" href={`/service/${s.slug}/`}><span>Explore {s.title}</span><span class="circle"><Icon name="plus" size={16} /></span></a>
           </article>
         ))}
       </div>
+      <p class="more"><Button href="/services/" variant="secondary">View All Services</Button></p>
     </div>
   </section>
 
   <section class="why panel panel--ink">
     <div class="panel__in why__in">
       <div>
-        <span class="eyebrow">Why Stravelle</span>
-        <h2>Clear thinking. Practical action. Progress you can measure.</h2>
-        <p>We combine perspective with practical delivery, so strategy turns into work your teams can carry out.</p>
-        <Button href="/contact" variant="light">Book a Consultation</Button>
+        <span class="eyebrow">Why Decyphr</span>
+        <h2>A non-legacy approach, backed by engineering depth.</h2>
+        <p>We bring business and engineering thinking together, and stay open to new ideas, domains and the latest technologies.</p>
+        <Button href="/contact-us/" variant="light">Book a Consultation</Button>
       </div>
       <div class="why__grid">
         {why.map((w) => (
@@ -146,69 +131,65 @@ const faqs = [
 
   <section class="section">
     <div class="container">
-      <div class="head head--center"><span class="eyebrow">Our approach</span><h2>A focused process from first question to forward motion.</h2><p class="lead">Four steps that keep the work clear, practical and moving.</p></div>
-      <div class="grid grid--4">
-        {approach.map((a, i) => (
+      <div class="head head--center"><span class="eyebrow">Our journey</span><h2>From a first project to a company.</h2></div>
+      <div class="grid grid--3">
+        {journey.map((a, i) => (
           <div class="step"><div><span class="step__num">{String(i + 1).padStart(2, "0")}</span><hr /></div><div><h3 class="t4">{a.title}</h3><p>{a.text}</p></div></div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container ind">
-      <div class="head"><span class="eyebrow">Industries we support</span><h2>Adaptable across sectors.</h2><p class="lead">Our approach carries across industries because it starts with your context.</p></div>
-      <div class="ind__grid">
-        {industries.map((i) => <div class="tile"><span class="circle"><Icon name={i.icon} size={20} /></span><span>{i.label}</span></div>)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="head head--split">
-        <div><span class="eyebrow">Featured case studies</span><h2>Real challenges. Thoughtful solutions. Meaningful progress.</h2></div>
-        <Button href="/case-studies" variant="secondary">View All Case Studies</Button>
-      </div>
-      <div class="grid grid--2">
-        {caseStudies.slice(0, 2).map((c, i) => (
+  {story && (
+    <section class="section">
+      <div class="container">
+        <div class="head head--split">
+          <div><span class="eyebrow">Featured case study</span><h2>Real challenges. Practical solutions.</h2></div>
+        </div>
+        <div class="grid grid--2">
           <article class="case">
-            <div class="case__img"><Media ratio="3 / 2" src={caseImgs[i]} alt="" /><span class="chip">{c.tags}</span></div>
-            <div class="case__body"><h3 class="t3 light">{c.title}</h3><p>{c.summary}</p>
-              <a class="svc__link" href={`/case-studies/${c.slug}`}><span>Read Case Study</span><span class="circle"><Icon name="plus" size={16} /></span></a></div>
+            <div class="case__img"><Media ratio="3 / 2" src={caseImgs[0]} alt="" /><span class="chip">Real estate · Yardi &amp; MRI</span></div>
+            <div class="case__body"><h3 class="t3 light">{story.data.title}</h3><p>{story.data.description}</p>
+              <a class="svc__link" href="/operating-backbone-4000-unit-portfolio-3/"><span>Read Case Study</span><span class="circle"><Icon name="plus" size={16} /></span></a></div>
           </article>
-        ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">
-      <div class="head head--center"><span class="eyebrow">Client voices</span><h2>Trusted by leaders who value clarity.</h2></div>
-      <div class="grid grid--2">
-        {quotes.map((q, i) => (
+      <div class="head head--center"><span class="eyebrow">Client voices</span><h2>Decyphr delivers results.</h2></div>
+      <div class="grid grid--3">
+        {quotes.map((q, n) => { const long = q.quote.split(" ").length > 20; return (
           <figure class="quote">
             <span class="quote__mark" aria-hidden="true">“</span>
-            <blockquote>{q.quote}</blockquote>
+            {long && <input class="qt" type="checkbox" id={`q${n}`} aria-label="Show the full quote" />}
+            <blockquote class:list={[long && "clamp"]}>{q.quote}</blockquote>
+            {long && <label class="qmore" for={`q${n}`}><span class="more-t">Read more</span><span class="less-t">Show less</span></label>}
             <figcaption>
-              {quoteImgs[i] ? <img src={quoteImgs[i]} alt="" width="48" height="48" loading="lazy" /> : <span class="avatar" aria-hidden="true">{q.name[0]}</span>}
+              <span class="avatar" aria-hidden="true">{q.name[0]}</span>
               <span><strong>{q.name}</strong><br />{q.role}</span>
             </figcaption>
           </figure>
-        ))}
+        ); })}
       </div>
-      <p class="note">Sample testimonials for demonstration.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container faqs">
-      <div class="head"><span class="eyebrow">FAQ</span><h2>Questions leaders often ask us.</h2><p class="lead">Can't find what you're looking for? Our team is happy to help.</p><Button href="/contact" variant="secondary">Contact Our Team</Button></div>
-      <FAQ items={faqs} variant="cards" />
-    </div>
-  </section>
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="head head--split">
+          <div><span class="eyebrow">Our latest news</span><h2>Learn about our latest news from the blog.</h2></div>
+          <Button href="/blog/" variant="secondary">View All Articles</Button>
+        </div>
+        <div class="grid grid--3">{posts.map((p) => <ArticleCard post={p} level="h3" />)}</div>
+      </div>
+    </section>
+  )}
 
-  <CTA eyebrow="Let's talk" title="Your next chapter starts with a conversation." text="Share your goals and obstacles and we'll suggest a practical next step." label="Talk to Our Team" />
+  <CTA eyebrow="Let's talk" title="Come decipher your business with us." text="Give us a call, or write back to us and we will get back to you." label="Talk to Our Team" />
 </BaseLayout>
 
 <style>
@@ -265,4 +246,16 @@ const faqs = [
   .note { margin-top: var(--space-6); font-size: var(--text-xs); color: var(--color-muted); }
   .faqs { display: grid; gap: var(--space-12); align-items: start; } @media (min-width: 960px) { .faqs { grid-template-columns: 1fr 1.2fr; } }
   .faqs .head { margin: 0; } .faqs .head :global(.btn) { margin-top: var(--space-6); }
+</style>
+<style>
+  .more { margin-top: var(--space-12); text-align: center; }
+  .quote { position: relative; }
+  .qt { position: absolute; opacity: 0; pointer-events: none; }
+  .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .qt:checked ~ .clamp { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+  .qmore { display: inline-block; cursor: pointer; margin: var(--space-3) 0 var(--space-4); font-size: var(--text-sm); font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .qmore .less-t { display: none; }
+  .qt:checked ~ .qmore .more-t { display: none; }
+  .qt:checked ~ .qmore .less-t { display: inline; }
+  .qt:focus-visible ~ .qmore { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 </style>
