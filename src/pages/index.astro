@@ -294,19 +294,16 @@ const quotes = [
   /* 7. quote icon */
   .quote__mark { display: block; width: 44px; height: 44px; color: rgba(255,255,255,.92); }
   .marq { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
-  .marq__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marq 45s linear infinite; }
+  .marq__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marq 90s linear infinite; }
   .marq:hover .marq__track { animation-play-state: paused; }
   .marq__track li { display: flex; align-items: center; padding-inline: var(--space-8); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; color: #9a9e9b; white-space: nowrap; }
   .marq__track li::after { content: ""; width: 6px; height: 6px; margin-left: calc(var(--space-8) * 2); border-radius: 50%; background: currentColor; opacity: .5; }
-  .marq__track img { display: block; height: auto; width: auto; max-width: none; opacity: .7; }
+  .marq__track { flex-direction: row; flex-wrap: nowrap; }
+  .marq__track li { flex: none; }
+  .marq__track img { display: block; max-width: none; height: auto; opacity: .7; }
   .marq__track li { padding-inline: clamp(1.75rem, 3vw, 3.5rem); }
   .marq__track li::after { display: none; }
   @keyframes marq { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) {
-    .marq__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: var(--space-4); }
-    .marq__track li[aria-hidden="true"] { display: none; }
-    .marq__track li::after { display: none; }
-  }
   .quote { position: relative; }
   .qt { position: absolute; opacity: 0; pointer-events: none; }
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
