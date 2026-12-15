@@ -20,11 +20,15 @@ const caseImgs = [img("case-1.jpg"), img("case-2.jpg")];
 const aboutImgs = [img("about-1.jpg"), img("about-2.jpg"), img("about-3.jpg")];
 const aboutAlts = ["A developer working at a computer in a busy office", "Colleagues planning at a whiteboard during a workshop", "A hand pointing at a product roadmap on a whiteboard"];
 const bgStyle = (u?: string) => (u ? `--bg:url(${u})` : undefined);
-// Typographic wordmarks by default. To use real logos later, drop SVGs in public/images/logos/<slug>.svg
-const platforms = [
-  { name: "NetSuite", slug: "netsuite" }, { name: "Yardi Voyager", slug: "yardi" }, { name: "MRI Software", slug: "mri" },
-  { name: "Microsoft Dynamics AX", slug: "dynamics" }, { name: "Sage", slug: "sage" }, { name: "Oracle Fusion", slug: "oracle" }, { name: "Python", slug: "python" },
-].map((p) => ({ ...p, logo: has(`logos/${p.slug}.svg`) ? `/images/logos/${p.slug}.svg` : undefined }));
+const clients = [
+  { name: "Altisource Asset Management", src: "/images/logos/altisource.png", w: 143, h: 39 },
+  { name: "The Promise Homes Company", src: "/images/logos/promise-homes.png", w: 100, h: 56 },
+  { name: "Resicap", src: "/images/logos/resicap.png", w: 127, h: 44 },
+  { name: "ResiSupport", src: "/images/logos/resisupport.png", w: 155, h: 36 },
+  { name: "TechPlusTalent", src: "/images/logos/techplustalent.png", w: 153, h: 37 },
+];
+// Repeated so one half of the track is always wider than the screen (seamless loop).
+const strip = Array.from({ length: 8 }, () => clients).flat();
 
 const featuredSlugs = ["enterprise-data-warehouse", "erp-implementation", "data-analytics"];
 const featured = featuredSlugs.map((s) => services.find((x) => x.slug === s)).filter(Boolean) as typeof services;
@@ -73,12 +77,12 @@ const quotes = [
     <div class="container center">
       <h2 class="t3 light">Ten years of know-how, applied to niche domains.</h2>
       <p class="lead">We combine 10 years of industry knowhow along with the expertise to handle very niche domains.</p>
-      <p class="label">Platforms we implement and support</p>
+      <p class="label">Trusted by our clients</p>
     </div>
     <div class="marq">
       <ul class="marq__track">
-        {[...platforms, ...platforms].map((p, i) => (
-          <li aria-hidden={i >= platforms.length ? "true" : undefined}>{p.logo ? <img src={p.logo} alt={i < platforms.length ? p.name : ""} height="28" loading="lazy" /> : <span>{p.name}</span>}</li>
+        {strip.map((c, i) => (
+          <li aria-hidden={i >= clients.length ? "true" : undefined}><img src={c.src} alt={i < clients.length ? c.name : ""} width={c.w} height={c.h} loading="lazy" /></li>
         ))}
       </ul>
     </div>
@@ -294,7 +298,9 @@ const quotes = [
   .marq:hover .marq__track { animation-play-state: paused; }
   .marq__track li { display: flex; align-items: center; padding-inline: var(--space-8); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; color: #9a9e9b; white-space: nowrap; }
   .marq__track li::after { content: ""; width: 6px; height: 6px; margin-left: calc(var(--space-8) * 2); border-radius: 50%; background: currentColor; opacity: .5; }
-  .marq__track img { display: block; height: 28px; width: auto; filter: grayscale(1); opacity: .6; }
+  .marq__track img { display: block; height: auto; width: auto; max-width: none; opacity: .7; }
+  .marq__track li { padding-inline: clamp(1.75rem, 3vw, 3.5rem); }
+  .marq__track li::after { display: none; }
   @keyframes marq { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .marq__track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: var(--space-4); }
