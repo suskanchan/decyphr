@@ -293,7 +293,7 @@ const quotes = [
   @media (min-width: 960px) { .journey { grid-template-columns: repeat(4, 1fr); } }
   /* 7. quote icon */
   .quote__mark { display: block; width: 44px; height: 44px; color: rgba(255,255,255,.92); }
-  .marq { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+  .marq { max-width: 70rem; margin-inline: auto; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
   .marq__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: marq 90s linear infinite; }
   .marq:hover .marq__track { animation-play-state: paused; }
   .marq__track li { display: flex; align-items: center; padding-inline: var(--space-8); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; color: #9a9e9b; white-space: nowrap; }
