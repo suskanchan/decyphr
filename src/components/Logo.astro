@@ -1,0 +1,14 @@
+---
+interface Props { size?: "md" | "sm"; }
+const { size = "md" } = Astro.props;
+---
+<a class:list={["logo", size]} href="/" aria-label="Decyphr home">decyph<span>r</span></a>
+<style is:global>
+  @font-face { font-family: "Hybrid"; src: url("/fonts/Hybrid-Bold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: block; }
+</style>
+<style>
+  .logo { --logo-red: #c40d0d; display: inline-block; font-family: "Hybrid", ui-sans-serif, system-ui, sans-serif; font-weight: 700; line-height: 1; letter-spacing: .02em; white-space: nowrap; color: var(--color-ink, #000); text-decoration: none; font-size: clamp(2.2rem, 1.3rem + 1.2vw, 3.38rem); position: relative; top: -.19em; justify-self: start; }
+  .logo.sm { font-size: clamp(1.85rem, 1.2rem + .9vw, 2.4rem); }
+  @media (max-width: 480px) { .logo { top: -.15em; } } .logo span { color: var(--logo-red); }
+  .logo:hover { text-decoration: none; }
+</style>
