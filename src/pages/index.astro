@@ -49,6 +49,10 @@ const journey = [
   { title: "Offshore clients", text: "Won our first client outside India, and have since onboarded five." },
   { title: "From consulting to company", text: "Rebranded and consolidated all projects under one name: Decyphr." },
 ];
+const domains = [
+  { icon: "pin", label: "Real Estate" }, { icon: "coins", label: "Finance" }, { icon: "verified", label: "Mortgage" },
+  { icon: "chip", label: "PropTech" }, { icon: "trend", label: "Loan Origination" }, { icon: "briefcase", label: "Business Consulting" },
+];
 const quotes = [
   { quote: "Decyphr's outstanding work on our Enterprise Data Warehouse has revolutionized our data management and analytics capabilities. Their expertise, professionalism, and seamless integration exceeded all expectations. A highly recommended solution for any organization seeking to harness the power of data-driven insights!", name: "Sumant Bakshi", role: "Co-Founder, Tech Plus Talent" },
   { quote: "Decyphr did an amazing job of setting up our Enterprise Data Warehouse from scratch and getting all our data under a single roof. We are currently undergoing our Yardi implementation and the folks are on top of it.", name: "Jacob Keating", role: "Head of Investments, Promise Homes" },
@@ -148,6 +152,15 @@ const quotes = [
         {journey.map((a, i) => (
           <div class="step"><div><span class="step__num">{String(i + 1).padStart(2, "0")}</span><hr /></div><div><h3 class="t4">{a.title}</h3><p>{a.text}</p></div></div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ind">
+      <div class="head"><span class="eyebrow">Domains we serve</span><h2>Adaptable across sectors.</h2><p class="lead">Deep experience across real estate, finance and consulting, applied with respect for the realities of each market.</p></div>
+      <div class="ind__grid">
+        {domains.map((d) => <div class="tile"><span class="circle"><Icon name={d.icon} size={20} /></span><span>{d.label}</span></div>)}
       </div>
     </div>
   </section>
@@ -260,7 +273,7 @@ const quotes = [
   .faqs .head { margin: 0; } .faqs .head :global(.btn) { margin-top: var(--space-6); }
 </style>
 <style>
-  .more { margin-top: var(--space-12); text-align: center; }
+  .more { margin-top: var(--space-12); text-align: center; } .section:has(> .ind) { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
   /* 1. tighter gap below the platforms strip */
   .trust { padding-bottom: 0; }
   .trust + .about { padding-top: 7.75rem; }
